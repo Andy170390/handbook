@@ -35,7 +35,7 @@ a{color:inherit}
 <style>
 header{padding:clamp(28px,5vw,64px) max(6vw,20px) 28px;border-bottom:.5px solid var(--metal);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 48px;align-items:end;animation:rise 1.6s var(--ease) both}
 .eyebrow{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em;margin:0 0 14px}
-h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.2vw,36px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
 h1 em{font-style:italic;color:var(--mute)}
 .route{margin:14px 0 0;color:var(--mute);font-size:14px;max-width:46ch}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:.5px solid var(--metal)}
@@ -48,7 +48,7 @@ nav.tabs button{flex:none;border:0;background:none;padding:16px 0 14px;min-heigh
 nav.tabs button:hover{color:var(--ink)}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-image:linear-gradient(90deg,#C8CCD0,#8A8D91,#C8CCD0) 1;border-bottom-width:1.5px}
 @media(max-width:700px){header{grid-template-columns:1fr}}
-@media(max-width:860px){header{display:block;padding:16px 20px 12px}.eyebrow,.route,.stats,h1 em,h1 br{display:none}h1{font-size:26px}nav.tabs{gap:22px;padding:0 20px}}
+@media(max-width:860px){header{display:block;padding:16px 20px 12px}.eyebrow,.route,.stats,h1 em,h1 br{display:none}h1{font-size:18px}header{padding:10px 20px 8px}nav.tabs{gap:22px;padding:0 20px}}
 </style>
 <header>
   <div>
@@ -78,7 +78,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-image:linear-gradien
 .pin{width:24px;height:24px;border-radius:50%;background:var(--land);color:var(--ink);border:.75px solid var(--silver);display:grid;place-items:center;font:400 11px var(--mono);transition:transform 1s var(--ease),background 1s var(--ease),color 1s var(--ease)}
 .pin.on{background:var(--brush),var(--steel);color:#18181B;border-color:#8A8D91;transform:scale(1.3)}
 .clabel{font:400 11px var(--mono);letter-spacing:.06em;color:var(--mute);white-space:nowrap;text-transform:none}
-@media(max-width:860px){.wrap{display:flex;flex-direction:column}.mapcol{order:-1;position:sticky;top:48px;height:38vh;min-height:250px;z-index:800;border-bottom:.5px solid var(--metal)}.panel{border:0;padding-left:0}.mapnote{display:none}.days{position:sticky;top:calc(48px + max(38vh,250px));z-index:700;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.dayhead{padding-top:24px}}
+@media(max-width:860px){.wrap{display:flex;flex-direction:column}.mapcol{order:-1;position:sticky;top:48px;height:28vh;min-height:190px;z-index:800;border-bottom:.5px solid var(--metal)}.panel{border:0;padding-left:0}.mapnote{display:none}.days{position:sticky;top:calc(48px + max(28vh,190px));z-index:700;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.dayhead{padding-top:24px}}
 </style>
 <div class="wrap">
 <aside class="panel" id="panel"></aside>
@@ -91,26 +91,26 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-image:linear-gradien
 
 <style>
 .days{display:flex;gap:0;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory;border-bottom:.5px solid var(--metal);scrollbar-width:none}
-.days button{flex:none;scroll-snap-align:start;border:0;border-bottom:1px solid transparent;background:none;padding:16px 14px 12px;min-width:64px;text-align:left;line-height:1.3;color:var(--mute);transition:color .8s var(--ease),border-color .8s var(--ease)}
-.days button b{display:block;font-size:14px;color:inherit}
+.days button{flex:none;scroll-snap-align:start;border:0;border-bottom:1px solid transparent;background:none;padding:10px 12px 8px;min-width:56px;text-align:left;line-height:1.3;color:var(--mute);transition:color .8s var(--ease),border-color .8s var(--ease)}
+.days button b{display:block;font-size:12.5px;color:inherit}
 .days button span{font-size:11px}
 .days button:hover{color:var(--ink)}
 .days button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--silver)}
-.dayhead{padding:40px 28px 8px;animation:rise 1.4s var(--ease) both}
+.dayhead{padding:28px 28px 6px;animation:rise 1.4s var(--ease) both}
 .dayhead .num{font-size:12px;color:var(--mute);letter-spacing:.06em}
-.dayhead h2{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1}
-.dayhead p{margin:12px 0 0;color:var(--mute);font-size:15px}
-.flag{margin:20px 28px 0;padding:14px 16px;border-left:1px solid var(--silver);background:var(--soft);font-size:14px;line-height:1.7}
-ol.tl{list-style:none;margin:24px 0 0;padding:0 16px}
-.it{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 12px;cursor:pointer;border-top:.5px solid var(--line);position:relative;transition:background .9s var(--ease);animation:rise 1.2s var(--ease) both}
+.dayhead h2{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.15}
+.dayhead p{margin:8px 0 0;color:var(--mute);font-size:13px}
+.flag{margin:16px 28px 0;padding:12px 14px;border-left:1px solid var(--silver);background:var(--soft);font-size:12.5px;line-height:1.7}
+ol.tl{list-style:none;margin:16px 0 0;padding:0 16px}
+.it{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 10px;cursor:pointer;border-top:.5px solid var(--line);position:relative;transition:background .9s var(--ease);animation:rise 1.2s var(--ease) both}
 .it:hover{background:var(--soft)}
 .it.on{background:var(--soft);box-shadow:inset 1px 0 0 var(--silver)}
-.it .tm{font-size:14px;padding-top:2px;color:var(--ink)}
+.it .tm{font-size:12px;padding-top:2px;color:var(--ink)}
 .it .tm small{display:block;color:var(--mute);font-size:11px}
-.it h3{margin:0;font-size:16px;font-weight:400;line-height:1.45}
-.it p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.65}
+.it h3{margin:0;font-size:14px;font-weight:400;line-height:1.45}
+.it p{margin:3px 0 0;font-size:12.5px;color:var(--mute);line-height:1.6}
 .tags{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
-.chip{font:400 11px var(--mono);letter-spacing:.05em;color:var(--mute);white-space:nowrap}
+.chip{font:400 10px var(--mono);letter-spacing:.05em;color:var(--mute);white-space:nowrap}
 .chip.ok{color:var(--ink)}
 .chip.ok::before{content:"● ";color:var(--silver)}
 .chip.todo{color:var(--ink)}
@@ -118,14 +118,14 @@ ol.tl{list-style:none;margin:24px 0 0;padding:0 16px}
 .it .n{display:none}
 .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:.75px solid var(--silver);font:400 10px var(--mono);margin-top:6px;color:var(--ink)}
 .it.on .no{background:var(--brush),var(--steel);color:#18181B;border-color:#8A8D91}
-.seg{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:10px 12px;cursor:pointer;position:relative;transition:background .9s var(--ease);animation:rise 1.2s var(--ease) both}
-.seg::before{content:"";position:absolute;left:21px;top:0;bottom:0;border-left:.75px dashed var(--metal)}
+.seg{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:8px 10px;cursor:pointer;position:relative;transition:background .9s var(--ease);animation:rise 1.2s var(--ease) both}
+.seg::before{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:.75px dashed var(--metal)}
 .seg:hover,.seg.on{background:var(--soft)}
 .seg .ic{position:relative;width:20px;height:20px;margin-left:0;display:grid;place-items:center;background:var(--bg);color:var(--mute)}
 .seg .ic svg{width:16px;height:16px}
-.seg .sb{font-size:13px;color:var(--mute);line-height:1.55}
+.seg .sb{font-size:11.5px;color:var(--mute);line-height:1.55}
 .seg .sb b{font-weight:400;color:var(--ink)}
-.seg .sb .num{font-size:12px}
+.seg .sb .num{font-size:11px}
 .seg a{font:400 11px var(--mono);letter-spacing:.04em;color:var(--mute);text-decoration:none;border:.5px solid var(--metal);border-radius:2px;padding:6px 8px;white-space:nowrap;min-height:32px;display:inline-grid;place-items:center}
 .seg a:hover{color:var(--ink);border-color:var(--silver)}
 .daynav{display:flex;justify-content:space-between;padding:32px 28px}
