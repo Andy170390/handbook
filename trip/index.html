@@ -32,8 +32,11 @@ header .eyebrow,header .route,header .stat span,header h1 em{color:#8A8D91}
 header .stats,header .stat{border-color:#3a3b40!important}
 header .cur::after,.days .cur::after{background:#F5F5F3}
 nav.tabs{background:#18181B!important;border-bottom:.5px solid #3a3b40}
-nav.tabs button{color:#8A8D91}nav.tabs button:hover,nav.tabs button[aria-selected=true]{color:#F5F5F3}
-.days button[aria-selected=true]{background:#18181B;color:#F5F5F3;border-bottom-color:#18181B}
+nav.tabs button{color:#8A8D91!important}nav.tabs button:hover,nav.tabs button[aria-selected=true]{color:#F5F5F3!important}
+.days button[aria-selected=true]{background:#18181B!important;color:#F5F5F3!important;border-bottom-color:#18181B!important}
+.days button[aria-selected=true] span{color:#C8CCD0}
+.leaflet-control-attribution{letter-spacing:0!important}
+.clabel{font-size:10px!important;letter-spacing:0!important}
 .no{background:#18181B;color:#F5F5F3;border-color:#18181B}
 .pin{background:#18181B;color:#F5F5F3;border-color:#18181B}
 .flag{background:#18181B;color:#F5F5F3;border-left-color:#C8CCD0}
@@ -365,7 +368,8 @@ let geoLayer=null;
 const drawGeo=()=>{if(geoLayer)geoLayer.remove();if(!GEO)return;geoLayer=L.geoJSON(GEO,{interactive:false,style:{color:css('--metal'),weight:.75,fillColor:css('--land'),fillOpacity:1}}).addTo(map);geoLayer.bringToBack()};
 drawGeo();
 const CITIES=[['Frankfurt',50.11,8.68],['München',48.14,11.58],['Garmisch',47.49,11.10],['Salzburg',47.80,13.04],['Hallstatt',47.56,13.65],['Innsbruck',47.27,11.39],['Brixen',46.72,11.66],['Bolzano',46.50,11.35],['Verona',45.44,10.99],['Milano',45.46,9.19]];
-CITIES.forEach(([n,a,b])=>L.marker([a,b],{interactive:false,icon:L.divIcon({className:'',html:`<div class="clabel">${n}</div>`,iconSize:[0,0],iconAnchor:[-14,8]})}).addTo(map));
+const LBL={Frankfurt:[-14,8],'München':[-12,18],Garmisch:[70,8],Salzburg:[-12,20],Hallstatt:[-12,-4],Innsbruck:[-10,-6],Brixen:[-12,10],Bolzano:[56,4],Verona:[-12,-4],Milano:[50,8]};
+CITIES.forEach(([n,a,b])=>L.marker([a,b],{interactive:false,icon:L.divIcon({className:'',html:`<div class="clabel">${n}</div>`,iconSize:[0,0],iconAnchor:LBL[n]||[-14,8]})}).addTo(map));
 const EU=[42,4,52.5,17];
 const inEU=ll=>ll&&ll[0]>EU[0]&&ll[0]<EU[2]&&ll[1]>EU[1]&&ll[1]<EU[3];
 let markers=[],lines=[];
