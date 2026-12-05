@@ -110,17 +110,18 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--i
 :root[data-theme=light] .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
 .leaflet-control-attribution{background:var(--glass)!important;color:var(--mute)!important;font:300 10px var(--mono)!important;letter-spacing:0!important}
 .leaflet-control-attribution a{color:var(--mute)!important}
-.mapfull .leaflet-bottom{bottom:58px}
+
 .gemb{width:100%;height:220px;border:.5px solid var(--metal);margin-top:20px;display:block}
 .mdays,.mlist{display:none}
 .mapfull header,.mapfull .panel,.mapfull .mapnote{display:none}
 .mapfull .mapcol{display:block;position:fixed;left:0;right:0;top:49px;bottom:0;height:auto;min-height:0;z-index:800;border:0}
-.mapfull .mdays{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:6;overflow-x:auto;padding:0 12px env(safe-area-inset-bottom);border-width:.5px 0 0;scrollbar-width:none}
-.mdays button{flex:1 0 auto;border:0;background:none;padding:10px 12px 9px;min-width:64px;min-height:56px;text-align:center;line-height:1.3;color:var(--mute);border-top:1px solid transparent;transition:color .5s ease-out,background .5s ease-out}
+.mapfull .mdays{display:flex;position:absolute;left:0;right:0;top:0;z-index:6;overflow-x:auto;padding:0 12px;border-width:0 0 .5px;scrollbar-width:none}
+.mapfull .mapbtns{top:70px}
+.mdays button{flex:1 0 auto;border:0;background:none;padding:10px 12px 9px;min-width:64px;min-height:56px;text-align:center;line-height:1.3;color:var(--mute);border-bottom:1px solid transparent;transition:color .5s ease-out,background .5s ease-out}
 .mdays button b{display:block;font:300 14px var(--mono);letter-spacing:.02em}.mdays button span{font-size:11px}
 .mdays button:hover{color:var(--ink)}
-.mdays button[aria-selected=true]{color:var(--ink);border-top-color:var(--ink);background:color-mix(in srgb,var(--dust) 30%,transparent)}
-.mapfull .mlist.open{display:block;position:absolute;z-index:6;left:16px;bottom:72px;width:min(420px,calc(100% - 32px));max-height:calc(100% - 150px);overflow:auto;border-radius:2px;padding:18px 0 8px;animation:rise .5s ease-out both}
+.mdays button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);background:color-mix(in srgb,var(--dust) 30%,transparent)}
+.mapfull .mlist.open{display:block;position:absolute;z-index:6;left:16px;top:72px;width:min(420px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;border-radius:2px;padding:18px 0 8px;animation:rise .5s ease-out both}
 .mlist .mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:0 18px 12px;border-bottom:.5px solid var(--metal)}
 .mlist .mh .k{font:300 11px var(--mono);font-style:italic;letter-spacing:.04em;color:var(--mute)}
 .mlist .mh h3{margin:4px 0 0;font:400 16px/1.4 "Noto Serif TC",serif;letter-spacing:.1em}
@@ -133,7 +134,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--i
 .mlist li.on .n{background:#18181B;color:#F4F3EF;border-color:#18181B}
 .mlist li .n.x{border-style:dashed}
 .mlist li .tm{font:300 12px var(--mono);color:var(--mute)}
-@media(max-width:600px){.mapfull .mlist.open{left:0;right:0;width:100%;bottom:57px;max-height:52%;border-width:.5px 0 0}}
+@media(max-width:600px){.mapfull .mlist.open{left:0;right:0;top:auto;bottom:0;width:100%;max-height:48%;border-width:.5px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 @media(max-width:860px){.wrap{display:flex;flex-direction:column}.mapcol{order:-1;position:sticky;top:48px;height:28vh;min-height:190px;z-index:800;border-bottom:.5px solid var(--metal)}.panel{border:0}.mapnote{display:none}.days{position:sticky;top:calc(48px + max(28vh,190px));z-index:700;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
 </style>
 <div class="wrap">
@@ -398,16 +399,16 @@ function draw(){layer.clearLayers();const d=DAYS[cur];const pts=[];const seen={}
   const m=L.marker(it.ll,{icon:L.divIcon({className:'',html:`<div class="lpin${sel===i?' on':''}">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]}),title:it.n,zIndexOffset:sel===i?1000:i});
   m.on('click',()=>openItem(i));layer.addLayer(m)});
  if(pts.length>1)layer.addLayer(L.polyline(pts,{color:dark()?'#F4F3EF':'#18181B',weight:1.5,opacity:.8,dashArray:'4 6',interactive:false}))}
-function pads(){const{l,b}=freeArea();return{paddingTopLeft:[l+40,70],paddingBottomRight:[40,b+40]}}
+function pads(){const{l,b,t}=freeArea();return{paddingTopLeft:[l+40,t+50],paddingBottomRight:[40,b+40]}}
 const fitDay=()=>{draw();const p=DAYS[cur].it.filter(i=>inMap(i.ll)).map(i=>i.ll);if(!p.length)return;map.invalidateSize();if(p.length===1)flyPoint(p[0],15);else map.flyToBounds(p,{...pads(),maxZoom:16,duration:.6})};
 const fitAll=()=>{map.invalidateSize();map.flyToBounds(allPts,{...pads(),duration:.6})};
-function flyPoint(ll,z){const{l,b}=freeArea();const c=map.unproject(map.project(ll,z).add([-l/2,b/2]),z);map.flyTo(c,z,{duration:.5})}
+function flyPoint(ll,z){const{l,b,t}=freeArea();const c=map.unproject(map.project(ll,z).add([-l/2,(b-t)/2]),z);map.flyTo(c,z,{duration:.5})}
 $('#fitAll').onclick=fitAll;$('#fitDay').onclick=fitDay;
 $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();
 const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe(box);
 function shiftView(v){return v}
 function flyTo(){}
-function freeArea(){const W=box.clientWidth,H=box.clientHeight;let l=0,b=0;if(mapOn){b=58;const ml=$('#mlist');if(listOpen&&ml.offsetHeight){if(W<=600)b+=ml.offsetHeight;else l=ml.offsetWidth+16}}return{l,b,W,H}}
+function freeArea(){const W=box.clientWidth,H=box.clientHeight;let l=0,b=0,t=0;if(mapOn){t=58;const ml=$('#mlist');if(listOpen&&ml.offsetHeight){if(W<=600)b=ml.offsetHeight;else l=ml.offsetWidth+16}}return{l,b,t,W,H}}
 document.body.classList.add('nomap');
 const drawTabs=()=>{$('#tabs').innerHTML='<div class="tabscroll">'+TABS.map(([k,v])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${v}</button>`).join('')+'</div>'+`<button class="maptg" id="maptg" aria-pressed="${mapOn}"><i></i>地圖 ${mapOn?'ON':'OFF'}</button>`};
 
