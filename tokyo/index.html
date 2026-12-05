@@ -397,7 +397,7 @@ function renderMapUI(){if(!mapOn)return;const d=DAYS[cur];
 const box=$('#map');
 const inMap=ll=>ll&&ll[0]>34&&ll[0]<37&&ll[1]>138&&ll[1]<142;
 const allPts=DAYS.flatMap(d=>d.it.filter(i=>inMap(i.ll)).map(i=>i.ll));
-const map=L.map('map',{zoomControl:false,attributionControl:true,zoomSnap:.5}).setView([35.6,139.75],10);
+const map=L.map('map',{zoomControl:false,attributionControl:true,zoomSnap:.5,tapTolerance:20,bounceAtZoomLimits:false}).setView([35.6,139.75],10);
 map.attributionControl.setPrefix(false);
 const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
 const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
@@ -413,7 +413,7 @@ const fitAll=()=>{map.invalidateSize();map.flyToBounds(allPts,{...pads(),duratio
 function flyPoint(ll,z){const{l,b,t}=freeArea();const c=map.unproject(map.project(ll,z).add([-l/2,(b-t)/2]),z);map.flyTo(c,z,{duration:.5})}
 $('#fitAll').onclick=fitAll;$('#fitDay').onclick=fitDay;
 $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();
-const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe(box);
+let rT=0;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>map.invalidateSize({pan:false}),150)});ro.observe(box);
 function shiftView(v){return v}
 function flyTo(){}
 function freeArea(){const W=box.clientWidth,H=box.clientHeight;let l=0,b=0,t=0;if(mapOn){t=58;const ml=$('#mlist');if(listOpen&&ml.offsetHeight){if(W<=600)b=ml.offsetHeight;else l=ml.offsetWidth+16}}return{l,b,t,W,H}}
