@@ -78,7 +78,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--i
 .mapcol{position:sticky;top:49px;height:calc(100vh - 49px)}
 #map{position:absolute;inset:0;background:var(--sea);z-index:0}
 .mapbtns,.mapnote{z-index:1000!important}.mdays,.mlist{z-index:1001!important}
-#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
 .glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid var(--metal)}
 .mapbtns{position:absolute;right:16px;top:16px;z-index:5;display:flex;gap:6px}
 .mapbtns button{border-radius:2px;padding:6px 12px;min-height:40px;min-width:40px;font:300 13px var(--mono);font-style:italic;letter-spacing:.04em;transition:background .5s ease-out,border-color .5s ease-out}
@@ -124,7 +124,8 @@ html:has(body.mapfull),body.mapfull{overflow:hidden;height:100%;overscroll-behav
 .mapfull .mapcol{top:49px;height:calc(100dvh - 49px);bottom:auto}
 .mapfull .mdays{position:absolute;top:0}
 .mapfull .sheet{max-height:calc(100dvh - 125px)}
-@media(max-width:600px){.mapfull .sheet{max-height:calc(100dvh - 115px)}}
+@media(max-width:600px){.mapfull .sheet{max-height:46dvh}}
+.seglbl{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:.5px solid var(--metal);padding:3px 9px;font:300 11px var(--mono);font-style:italic;letter-spacing:.02em;color:var(--ink)}
 
 .mdays button{flex:1 0 auto;border:0;background:none;padding:10px 12px 9px;min-width:64px;min-height:56px;text-align:center;line-height:1.3;color:var(--mute);border-bottom:1px solid transparent;transition:color .5s ease-out,background .5s ease-out}
 .mdays button b{display:block;font:300 14px var(--mono);letter-spacing:.02em}.mdays button span{font-size:11px}
@@ -407,8 +408,18 @@ function draw(){layer.clearLayers();const d=DAYS[cur];const pts=[];const seen={}
  d.it.forEach((it,i)=>{if(!inMap(it.ll))return;pts.push(it.ll);
   const m=L.marker(it.ll,{icon:L.divIcon({className:'',html:`<div class="lpin${sel===i?' on':''}">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]}),title:it.n,zIndexOffset:sel===i?1000:i});
   m.on('click',()=>openItem(i));layer.addLayer(m)});
- if(pts.length>1)layer.addLayer(L.polyline(pts,{color:dark()?'#F4F3EF':'#18181B',weight:1.5,opacity:.8,dashArray:'4 6',interactive:false}))}
-function pads(){const{l,b,t}=freeArea();return{paddingTopLeft:[l+40,t+50],paddingBottomRight:[40,b+40]}}
+ if(pts.length>1)layer.addLayer(L.polyline(pts,{color:dark()?'#C5C8CE':'#8C8F94',weight:2,opacity:.75,interactive:false}));
+ const sg=segOf(sel);if(sg){const ink=dark()?'#DECED0':'#18181B';
+  layer.addLayer(L.polyline([sg.a.ll,sg.b.ll],{color:dark()?'#18181B':'#F4F3EF',weight:9,opacity:.9,interactive:false}));
+  layer.addLayer(L.polyline([sg.a.ll,sg.b.ll],{color:ink,weight:5,opacity:1,interactive:false}));
+  const mid=[(sg.a.ll[0]+sg.b.ll[0])/2,(sg.a.ll[1]+sg.b.ll[1])/2];
+  layer.addLayer(L.marker(mid,{interactive:false,zIndexOffset:2000,icon:L.divIcon({className:'',iconSize:null,html:`<div class="seglbl">${sg.ia+1} → ${sg.ib+1}${sg.how?'　'+esc(sg.how):''}</div>`})}))}}
+/* segment for the selected stop: this stop → the next stop at a different place (the last stop: previous → this) */
+function segOf(i){if(i==null)return null;const d=DAYS[cur];const P=d.it.map((it,k)=>({it,k,ll:it.ll})).filter(x=>inMap(x.ll));const j=P.findIndex(x=>x.k===i);if(j<0)return null;
+ const same=(x,y)=>Math.abs(x.ll[0]-y.ll[0])<1e-4&&Math.abs(x.ll[1]-y.ll[1])<1e-4;
+ let a=P[j],b=P.slice(j+1).find(x=>!same(x,a));if(!b){b=a;a=[...P.slice(0,j)].reverse().find(x=>!same(x,b));if(!a)return null}
+ const g=b.it.g;return{a,b,ia:a.k,ib:b.k,how:g?`${MODE[g[0]]} ${g[1]}`:''}}
+function pads(){const{l,b,t,r}=freeArea();return{paddingTopLeft:[l+50,t+60],paddingBottomRight:[r+50,b+50]}}
 const fitDay=()=>{draw();const p=DAYS[cur].it.filter(i=>inMap(i.ll)).map(i=>i.ll);if(!p.length)return;map.invalidateSize();if(p.length===1)flyPoint(p[0],15);else map.flyToBounds(p,{...pads(),maxZoom:16,duration:.6})};
 const fitAll=()=>{map.invalidateSize();map.flyToBounds(allPts,{...pads(),duration:.6})};
 function flyPoint(ll,z){const{l,b,t}=freeArea();const c=map.unproject(map.project(ll,z).add([-l/2,(b-t)/2]),z);map.flyTo(c,z,{duration:.5})}
@@ -417,7 +428,7 @@ $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();
 let rT=0;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>map.invalidateSize({pan:false}),150)});ro.observe(box);
 function shiftView(v){return v}
 function flyTo(){}
-function freeArea(){const W=box.clientWidth,H=box.clientHeight;let l=0,b=0,t=0;if(mapOn){t=58;const ml=$('#mlist');if(listOpen&&ml.offsetHeight){if(W<=600)b=ml.offsetHeight;else l=ml.offsetWidth+16}}return{l,b,t,W,H}}
+function freeArea(){const W=box.clientWidth,H=box.clientHeight;let l=0,b=0,t=0,r=0;if(mapOn){t=58;const ml=$('#mlist');if(listOpen&&ml.offsetHeight){if(W<=600)b=ml.offsetHeight;else l=ml.offsetWidth+16}const sh=$('#sheet');if(sh.classList.contains('open')){if(W<=600)b=Math.max(b,sh.offsetHeight);else r=sh.offsetWidth+24}}return{l,b,t,r,W,H}}
 document.body.classList.add('nomap');
 const drawTabs=()=>{$('#tabs').innerHTML='<div class="tabscroll">'+TABS.map(([k,v])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${v}</button>`).join('')+'</div>'+`<button class="maptg" id="maptg" aria-pressed="${mapOn}"><i></i>地圖 ${mapOn?'ON':'OFF'}</button>`};
 
@@ -470,7 +481,7 @@ function openItem(i){sel=i;const d=DAYS[cur],it=d.it[i];const prev=d.it.slice(0,
  ${it.q?`<div class="btns"><a class="pri" href="${gm(it.q)}" target="_blank" rel="noopener">在 Google Maps 開啟</a>${prev&&prev.q!==it.q?`<a href="${gdir(prev.q,it.q)}" target="_blank" rel="noopener">從上一站怎麼去</a>`:''}</div>`:''}`;
  sh.classList.add('open');$('#shX').onclick=closeSheet;
  if(tab==='plan')renderPlan();
- renderMapUI();draw();if(inMap(it.ll))flyPoint(it.ll,Math.max(map.getZoom(),15.5))}
+ renderMapUI();draw();const sg=segOf(i);if(sg)requestAnimationFrame(()=>map.flyToBounds([sg.a.ll,sg.b.ll],{...pads(),maxZoom:16.5,duration:.6}));else if(inMap(it.ll))flyPoint(it.ll,Math.max(map.getZoom(),15.5))}
 function closeSheet(){$('#sheet').classList.remove('open');sel=null;if(tab==='plan')renderPlan();renderMapUI();draw()}
 function goDay(n){cur=n;sel=null;store.set('tyo-day',cur);$('#sheet').classList.remove('open');tab='plan';render();fitDay();if(window.innerWidth<=860)window.scrollTo({top:0,behavior:'smooth'})}
 
