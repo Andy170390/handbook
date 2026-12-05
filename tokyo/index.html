@@ -104,6 +104,10 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--i
 .lpin{width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);display:grid;place-items:center;font:400 11px "IBM Plex Mono",monospace;color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--bg) 60%,transparent)}
 .lpin.on{background:#18181B;color:#F4F3EF;transform:scale(1.25)}
 .leaflet-container{font:inherit;background:var(--sea)}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}}
+:root[data-theme=dark] .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}
+:root[data-theme=light] .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
 .leaflet-control-attribution{background:var(--glass)!important;color:var(--mute)!important;font:300 10px var(--mono)!important;letter-spacing:0!important}
 .leaflet-control-attribution a{color:var(--mute)!important}
 .mapfull .leaflet-bottom{bottom:58px}
@@ -387,7 +391,7 @@ const allPts=DAYS.flatMap(d=>d.it.filter(i=>inMap(i.ll)).map(i=>i.ll));
 const map=L.map('map',{zoomControl:false,attributionControl:true,zoomSnap:.5}).setView([35.6,139.75],10);
 map.attributionControl.setPrefix(false);
 const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
-const tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark()?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 let layer=L.layerGroup().addTo(map);
 function draw(){layer.clearLayers();const d=DAYS[cur];const pts=[];const seen={};
  d.it.forEach((it,i)=>{if(!inMap(it.ll))return;pts.push(it.ll);
