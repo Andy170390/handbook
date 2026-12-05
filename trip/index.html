@@ -118,7 +118,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-image:linear-gradien
 .days button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--silver)}
 .dayhead{padding:28px 28px 6px;animation:rise 1.4s var(--ease) both}
 .dayhead .num{font-size:12px;color:var(--mute);letter-spacing:.06em}
-.dayhead h2{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.15}
+.dayhead h2{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25;white-space:nowrap;letter-spacing:.06em}
 .dayhead p{margin:8px 0 0;color:var(--mute);font-size:13px}
 .flag{margin:16px 28px 0;padding:12px 14px;border-left:1px solid var(--silver);background:var(--soft);font-size:12.5px;line-height:1.7}
 ol.tl{list-style:none;margin:16px 0 0;padding:0 16px}
@@ -183,7 +183,8 @@ table.money td:last-child{text-align:right}
 .sheet .x{position:sticky;top:0;float:right;border:.5px solid var(--metal);background:transparent;border-radius:50%;width:40px;height:40px;font-size:18px;font-weight:300;line-height:1;color:var(--mute);transition:color .8s var(--ease)}
 .sheet .x:hover{color:var(--ink)}
 .sheet .meta{font:400 12px var(--mono);letter-spacing:.04em;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.sheet h2{margin:14px 0 10px;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;padding-right:44px}
+.sheet h2{margin:12px 0 10px;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25;padding-right:48px;white-space:nowrap;letter-spacing:.06em}
+.fitwrap{white-space:normal!important}
 .sheet .desc{margin:0 0 6px;font-size:15px}
 .sheet h4{margin:26px 0 8px;font:400 11px var(--mono);letter-spacing:.08em;color:var(--mute);padding-bottom:8px;border-bottom:.5px solid var(--metal)}
 .sheet ul{margin:0;padding-left:16px;font-size:15px}
@@ -392,6 +393,7 @@ function renderPlan(){
  ${d.flag?`<div class="flag">${esc(d.flag)}</div>`:''}
  <ol class="tl">${d.it.map((it,i)=>`${segHTML(it,i)}<li class="it${sel===i?' on':''}" data-i="${i}" tabindex="0" style="animation-delay:${i*90}ms"><span class="n">${i+1}</span><div class="tm num">${esc(it.t)}${it.tn?`<small>${esc(it.tn)}</small>`:''}${inEU(it.ll)?`<span class="no">${String(i+1).padStart(2,"0")}</span>`:''}</div><div><h3>${esc(it.n)}</h3><p>${esc(it.p)}</p><div class="tags"><span class="chip">${T[it.k]}</span>${it.ok?'<span class="chip ok">已訂</span>':''}${it.todo?`<span class="chip todo">${esc(it.todo)}</span>`:''}</div></div></li>`).join('')}</ol>
  <div class="daynav"><button class="sheen" data-step="-1" ${cur===0?'disabled':''}>← 前一天</button><button class="sheen" data-step="1" ${cur===DAYS.length-1?'disabled':''}>後一天 →</button></div>`;
+ requestAnimationFrame(()=>fit($('.dayhead h2')));
  const on=$('.days [aria-selected=true]');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
 }
 function renderMove(){
@@ -426,10 +428,11 @@ function openItem(i){
  ${it.tips?`<h4>[ 小提醒 ]</h4><ul>${it.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
  ${it.b?`<h4>[ 備案 ]</h4><div class="backup">${esc(it.b)}</div>`:''}
  ${it.q?`<div class="btns"><a class="pri sheen" href="${gm(it.q)}" target="_blank" rel="noopener">在 Google Maps 開啟</a>${prev?`<a class="sheen" href="${gdir(prev.q,it.q)}" target="_blank" rel="noopener">從上一站怎麼去</a>`:''}</div>`:''}`;
- sh.classList.add('open');$('#shX').onclick=closeSheet;
+ sh.classList.add('open');$('#shX').onclick=closeSheet;requestAnimationFrame(()=>fit($('#shT')));
  if(tab==='plan')renderPlan();drawMarkers();
  if(inEU(it.ll))map.flyTo(it.ll,Math.max(map.getZoom(),13),{duration:.5});
 }
+function fit(el){if(!el)return;el.classList.remove('fitwrap');let f=20;el.style.fontSize=f+'px';while(el.scrollWidth>el.clientWidth&&f>13){f-=.5;el.style.fontSize=f+'px'}if(el.scrollWidth>el.clientWidth)el.classList.add('fitwrap')}
 function closeSheet(){$('#sheet').classList.remove('open');sel=null;if(tab==='plan')renderPlan();drawMarkers()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();
  if(tab==='plan'&&!e.target.closest('input')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=cur+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<DAYS.length)setDay(n)}});
