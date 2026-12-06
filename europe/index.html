@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>冬季歐洲十二日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&family=Noto+Serif+TC:wght@300;400;600&display=swap">
+<style>
+/* VOICE: a still alpine morning in late December — frost, thin air, quiet; serene, restrained, unhurried.
+   IDEA: a typewritten travel dossier on cold paper, pinned under a brushed-steel rule.
+   PICTURE: a hairline ridge of the Dolomites with a low winter sun; the map as a quiet survey plate.
+   COLOUR and TYPE: #F4F3EF mist / #18181B ink / #8C8F94 slate / #C5C8CE steel / #D5DAE0 frost; Courier Prime, IBM Plex Mono, Noto Serif TC 300.
+   LAYOUT: asymmetric grid — narrow journal column left, wide map plate right; hairline dividers; phones stack map over journal. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F3EF,#18181B);--ink:light-dark(#18181B,#F4F3EF);--mute:#8C8F94;--metal:light-dark(#C5C8CE,#3a3c42);--dust:#D5DAE0;--glass:light-dark(rgba(244,243,239,.8),rgba(24,24,27,.8));--sea:light-dark(#ECEBE6,#141417);--land:light-dark(#F4F3EF,#1d1d21);--serif:"Courier Prime","Noto Serif TC",serif;--mono:"IBM Plex Mono","Noto Serif TC",ui-monospace,monospace;--ease:cubic-bezier(.22,.61,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.85 "Noto Serif TC",serif;letter-spacing:.12em;overflow-x:clip;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.t,.num{font-family:var(--mono);font-weight:300;letter-spacing:.02em;white-space:nowrap}
+.cur::after{content:"";display:inline-block;width:1px;height:.9em;margin-left:.2em;vertical-align:-.08em;background:var(--ink);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-bottom:.5px solid var(--metal)}
+.hx{padding:clamp(32px,6vw,88px) max(6vw,20px) 32px;display:flex;flex-direction:column;justify-content:flex-end}
+.eyebrow{font:300 12px var(--mono);font-style:italic;color:var(--mute);letter-spacing:.04em;margin:0 0 22px}
+h1{margin:0;font:400 clamp(32px,4.2vw,48px)/1.08 var(--serif);letter-spacing:.04em;text-wrap:balance;min-height:1.1em}
+h1 em{display:block;font:italic 400 clamp(15px,1.6vw,18px)/1.5 var(--serif);color:var(--mute);margin-top:12px;letter-spacing:.02em}
+.route{margin:20px 0 0;color:var(--mute);font-size:14px;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;border-top:.5px solid var(--metal)}
+.stat{padding:12px 12px 2px 0;border-right:.5px solid var(--metal)}.stat+.stat{padding-left:12px}.stat:last-child{border-right:0}
+.stat b{display:block;font:300 17px var(--mono);letter-spacing:.02em}
+.stat span{font-size:12px;color:var(--mute)}
+.hero{position:relative;min-height:340px;border-left:.5px solid var(--metal);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .coord{position:absolute;right:20px;bottom:16px;font:300 11px var(--mono);font-style:italic;color:var(--mute);letter-spacing:.04em}
+nav.tabs{display:flex;gap:28px;padding:0 max(6vw,20px);border-bottom:.5px solid var(--metal);overflow:hidden;position:sticky;top:0;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:900;scrollbar-width:none}
+nav.tabs button{flex:none;border:0;background:none;padding:14px 0 12px;min-height:48px;font:300 15px "Noto Serif TC",serif;letter-spacing:.12em;color:var(--mute);border-bottom:1px solid transparent;transition:color .5s ease-out,border-color .5s ease-out}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:860px){header{grid-template-columns:1fr}.hero{order:-1;min-height:150px;border-left:0;border-bottom:.5px solid var(--metal)}.hx{padding:18px 20px 16px}.route,.stats,header .eyebrow,h1 em{display:none}h1{font-size:22px}nav.tabs{gap:22px;padding:0 20px}}
+</style>
+<header>
+  <div class="hx">
+    <p class="eyebrow">[ 01 / EUROPE — WINTER ]　47.8095° N, 13.0550° E — twelve days, one slow line through the Alps</p>
+    <h1 id="ttl" class="cur" data-text="冬季歐洲・十二日"></h1>
+    <p class="route">法蘭克福 → 加爾米施 → 薩爾斯堡・哈修塔特 → 波札諾・多洛米蒂 → 米蘭　·　<span class="t">2026/12/24 – 2027/1/4</span></p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="150" cy="104" r="40" stroke="var(--metal)" stroke-width=".8"/>
+      <circle cx="150" cy="104" r="40" fill="var(--dust)" opacity=".45" stroke="none"/>
+      <path d="M0 262 L70 214 L104 230 L168 150 L196 176 L232 118 L262 160 L300 92 L318 120 L340 104 L372 168 L404 142 L446 196 L484 160 L528 214 L600 186" stroke="var(--ink)" stroke-width=".9"/>
+      <path d="M232 118 L244 140 L236 150 M300 92 L310 118 L298 132 L306 150 M340 104 L350 130 M168 150 L178 170 M404 142 L414 164 M484 160 L494 182" stroke="var(--mute)" stroke-width=".7"/>
+      <path d="M0 292 L90 258 L150 276 L230 240 L310 270 L390 246 L470 274 L540 252 L600 266" stroke="var(--mute)" stroke-width=".7"/>
+      <g stroke="var(--metal)" stroke-width=".6"><path d="M0 306 H600"/><path d="M40 318 H560"/><path d="M110 328 H490"/><path d="M190 336 H410"/></g>
+      <g fill="var(--ink)" stroke="none"><circle cx="300" cy="92" r="1.6"/><circle cx="232" cy="118" r="1.3"/><circle cx="340" cy="104" r="1.3"/></g>
+      <g stroke="var(--mute)" stroke-width=".5"><path d="M470 58 v8 M466 62 h8 M467 59 l6 6 M473 59 l-6 6"/><path d="M528 96 v6 M525 99 h6"/><path d="M420 30 v6 M417 33 h6"/></g>
+    </svg>
+    <span class="coord">46.4983° N, 11.3548° E — Bolzano, 16:40</span>
+  </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);min-height:calc(100vh - 160px)}
+.panel{border-right:.5px solid var(--metal);padding:0 0 72px}
+.mapcol{position:sticky;top:49px;height:calc(100vh - 49px)}
+#map{position:absolute;inset:0;background:var(--sea);z-index:0}
+.mapbtns,.mapnote{z-index:1000!important}.mdays,.mlist{z-index:1001!important}
+
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.5px solid var(--metal)}
+.mapbtns{position:absolute;right:16px;top:16px;z-index:5;display:flex;gap:6px}
+.mapbtns button{border-radius:2px;padding:6px 12px;min-height:40px;min-width:40px;font:300 13px var(--mono);font-style:italic;letter-spacing:.04em;transition:background .5s ease-out,border-color .5s ease-out}
+.mapbtns button:hover{background:var(--dust);border-color:var(--mute);color:#18181B}
+.mapnote{position:absolute;left:16px;bottom:16px;z-index:5;border-radius:2px;padding:8px 12px;font-size:12px;color:var(--mute);max-width:min(380px,calc(100% - 32px))}
+.lbl{font:300 11px var(--mono);font-style:italic;letter-spacing:.04em;fill:var(--mute);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.lbl.big{font:400 13px "Noto Serif TC",serif;font-style:normal;letter-spacing:.12em;fill:var(--ink)}
+.lbl.sea{font:300 13px "Noto Serif TC",serif;font-style:normal;fill:var(--mute);stroke:none;letter-spacing:.5em}
+.pin circle{fill:var(--land);stroke:var(--mute);stroke-width:.8}
+.pin text{font:300 10.5px "IBM Plex Mono",monospace;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin{cursor:pointer}
+.pin.on circle{fill:#18181B;stroke:#18181B}.pin.on text{fill:#F4F3EF}
+.tabscroll{display:flex;gap:inherit;flex:1;overflow-x:auto;scrollbar-width:none}
+.maptg{flex:none;padding-left:14px!important;border-left:.5px solid var(--metal)!important;margin-left:8px!important;display:inline-flex;align-items:center;gap:8px;font:300 13px var(--mono)!important;font-style:italic!important;letter-spacing:.04em!important;border-bottom-color:transparent!important}
+.maptg i{width:8px;height:8px;border-radius:50%;border:.5px solid var(--mute);background:transparent;transition:background .5s ease-out}
+.maptg[aria-pressed=true] i{background:var(--dust)}
+.nomap .mapcol{display:none}
+.nomap .wrap{grid-template-columns:minmax(0,1fr);justify-items:center}
+.nomap .panel{width:100%;max-width:760px;border-left:.5px solid var(--metal)}
+@media(max-width:860px){.nomap .days{top:48px}.nomap .panel{border-left:0}}
+.gmr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;font:300 11px var(--mono);font-style:italic;color:var(--mute);letter-spacing:.04em}
+.gmr a{text-decoration:none;border:.5px solid var(--metal);border-radius:2px;padding:6px 10px;min-height:32px;display:inline-grid;place-items:center;color:var(--ink);transition:background .5s ease-out}
+.gmr a:hover{background:var(--dust);color:#18181B}
+.lpin{width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);display:grid;place-items:center;font:400 11px "IBM Plex Mono",monospace;color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--bg) 60%,transparent)}
+.lpin.on{background:#18181B;color:#F4F3EF;transform:scale(1.25)}
+.leaflet-container{font:inherit;background:var(--sea)}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}}
+:root[data-theme=dark] .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}
+:root[data-theme=light] .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
+.leaflet-control-attribution{background:var(--glass)!important;color:var(--mute)!important;font:300 10px var(--mono)!important;letter-spacing:0!important}
+.leaflet-control-attribution a{color:var(--mute)!important}
+
+.gemb{width:100%;height:220px;border:.5px solid var(--metal);margin-top:20px;display:block}
+.mdays,.mlist{display:none}
+.mapfull header,.mapfull .panel,.mapfull .mapnote{display:none}
+.mapfull .mapcol{display:block;position:fixed;left:0;right:0;top:49px;bottom:0;height:auto;min-height:0;z-index:800;border:0}
+.mapfull .mdays{display:flex;position:absolute;left:0;right:0;top:0;z-index:6;overflow-x:auto;padding:0 12px;border-width:0 0 .5px;scrollbar-width:none}
+.mapfull .mapbtns{top:70px}
+/* map page: keep the date bar pinned — no page scroll, detail sheet stays below it */
+html:has(body.mapfull),body.mapfull{overflow:hidden;height:100%;overscroll-behavior:none}
+.mapfull nav.tabs{position:fixed;left:0;right:0;top:0}
+.mapfull .mapcol{top:49px;height:calc(100dvh - 49px);bottom:auto}
+.mapfull .mdays{position:absolute;top:0}
+.mapfull .sheet{max-height:calc(100dvh - 125px)}
+@media(max-width:600px){.mapfull .sheet{max-height:46dvh}}
+.seglbl{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:.5px solid var(--metal);padding:3px 9px;font:300 11px var(--mono);font-style:italic;letter-spacing:.02em;color:var(--ink)}
+
+.mdays button{flex:1 0 auto;border:0;background:none;padding:10px 12px 9px;min-width:64px;min-height:56px;text-align:center;line-height:1.3;color:var(--mute);border-bottom:1px solid transparent;transition:color .5s ease-out,background .5s ease-out}
+.mdays button b{display:block;font:300 14px var(--mono);letter-spacing:.02em}.mdays button span{font-size:11px}
+.mdays button:hover{color:var(--ink)}
+.mdays button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);background:color-mix(in srgb,var(--dust) 30%,transparent)}
+.mapfull .mlist.open{display:block;position:absolute;z-index:6;left:16px;top:72px;width:min(420px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;border-radius:2px;padding:18px 0 8px;animation:rise .5s ease-out both}
+.mlist .mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:0 18px 12px;border-bottom:.5px solid var(--metal)}
+.mlist .mh .k{font:300 11px var(--mono);font-style:italic;letter-spacing:.04em;color:var(--mute)}
+.mlist .mh h3{margin:4px 0 0;font:400 16px/1.4 "Noto Serif TC",serif;letter-spacing:.1em}
+.mlist .mx{flex:none;border:.5px solid var(--metal);background:transparent;border-radius:50%;width:36px;height:36px;color:var(--mute);font-size:16px;line-height:1}
+.mlist ol{list-style:none;margin:0;padding:4px 8px}
+.mlist li{display:grid;grid-template-columns:26px 48px 1fr;gap:8px;align-items:baseline;padding:10px 10px;border-bottom:.5px solid var(--metal);cursor:pointer;font-size:14px;line-height:1.5;transition:background .5s ease-out}
+.mlist li:last-child{border-bottom:0}
+.mlist li:hover,.mlist li.on{background:color-mix(in srgb,var(--dust) 30%,transparent)}
+.mlist li .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:.75px solid var(--metal);font:italic 300 10px var(--mono)}
+.mlist li.on .n{background:#18181B;color:#F4F3EF;border-color:#18181B}
+.mlist li .n.x{border-style:dashed}
+.mlist li .tm{font:300 12px var(--mono);color:var(--mute)}
+@media(max-width:600px){.mapfull .mlist.open{left:0;right:0;top:auto;bottom:0;width:100%;max-height:48%;border-width:.5px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-width:860px){.wrap{display:flex;flex-direction:column}.mapcol{order:-1;position:sticky;top:48px;height:28vh;min-height:190px;z-index:800;border-bottom:.5px solid var(--metal)}.panel{border:0}.mapnote{display:none}.days{position:sticky;top:calc(48px + max(28vh,190px));z-index:700;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+</style>
+<div class="wrap">
+<aside class="panel" id="panel"></aside>
+<section class="mapcol">
+  <div id="map" aria-label="行程地圖"></div>
+  <div class="mapbtns"><button id="fitAll" class="glass">全覽</button><button id="fitDay" class="glass">本日</button><button id="zin" class="glass" aria-label="放大">＋</button><button id="zout" class="glass" aria-label="縮小">－</button></div>
+  <div class="mlist glass" id="mlist"></div>
+  <nav class="mdays glass" id="mdays" aria-label="選擇日期"></nav>
+  <div class="mapnote glass">點地點 → 看詳細資訊和 Google 地圖；兩點之間的交通寫在時間軸裡。</div>
+</section>
+</div>
+
+<style>
+.days{display:flex;overflow-x:auto;padding:0 20px;border-bottom:.5px solid var(--metal);scrollbar-width:none;scroll-snap-type:x mandatory}
+.days button{flex:1 0 auto;scroll-snap-align:start;border:0;background:none;padding:12px 10px 10px;min-width:60px;text-align:left;line-height:1.35;color:var(--mute);border-bottom:1px solid transparent;transition:color .5s ease-out}
+.days button b{display:block;font:300 14px var(--mono);letter-spacing:.02em}
+.days button span{font-size:12px}
+.days button:hover{color:var(--ink)}
+.days button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.dayhead{padding:36px 28px 6px;animation:rise .5s ease-out both}
+.dayhead .k{font:300 12px var(--mono);font-style:italic;color:var(--mute);letter-spacing:.04em}
+.dayhead h2{margin:10px 0 0;font:400 22px/1.35 "Noto Serif TC",serif;letter-spacing:.12em}
+.dayhead p{margin:10px 0 0;color:var(--mute);font-size:14px}
+.flag{margin:20px 28px 0;padding:12px 14px;border-left:1px solid var(--metal);background:color-mix(in srgb,var(--dust) 22%,transparent);font-size:13.5px;line-height:1.8}
+.flag b{font-weight:400}
+ol.tl{list-style:none;margin:20px 0 0;padding:0 16px}
+.it{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:14px 12px;cursor:pointer;border-top:.5px solid var(--metal);transition:background .5s ease-out;animation:rise .5s ease-out both}
+.it:hover,.it.on{background:color-mix(in srgb,var(--dust) 25%,transparent)}
+.it .tm{font:300 13px var(--mono);letter-spacing:.02em}
+.no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:.75px solid var(--metal);font:italic 300 10px var(--mono);margin-top:6px}
+.it.on .no{background:#18181B;color:#F4F3EF;border-color:#18181B}
+.it h3{margin:0;font:400 15px/1.55 "Noto Serif TC",serif;letter-spacing:.1em}
+.it p{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.7}
+.it.food h3::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dust);border:.5px solid var(--mute);margin-right:8px;vertical-align:3px}
+.tags{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.chip{font:300 11px var(--mono);font-style:italic;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.chip.ok{color:var(--ink)}.chip.ok::before{content:"● ";color:var(--mute)}.chip.todo{color:var(--ink)}.chip.todo::before{content:"○ ";color:var(--metal)}
+.seg{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:6px 12px;position:relative}
+.seg::before{content:"";position:absolute;left:23px;top:0;bottom:0;border-left:.75px dashed var(--metal)}
+.seg .ic{position:relative;width:22px;height:22px;display:grid;place-items:center;background:var(--bg);color:var(--mute)}
+.seg .ic svg{width:15px;height:15px}
+.seg .sb{font-size:12px;color:var(--mute);line-height:1.6}.seg .sb b{font-weight:400;color:var(--ink)}
+.seg a{font:300 11px var(--mono);font-style:italic;color:var(--mute);text-decoration:none;border:.5px solid var(--metal);border-radius:2px;padding:6px 8px;white-space:nowrap;min-height:32px;display:inline-grid;place-items:center;transition:background .5s ease-out}
+.seg a:hover{background:var(--dust);color:#18181B}
+.daynav{display:flex;justify-content:space-between;padding:36px 28px}
+.daynav button{border:.5px solid var(--metal);background:none;border-radius:2px;padding:10px 18px;min-height:44px;font-size:14px;transition:background .5s ease-out,border-color .5s ease-out}
+.daynav button:hover:not(:disabled){background:var(--dust);border-color:var(--mute);color:#18181B}
+.daynav button:disabled{opacity:.3;cursor:default}
+.sec{padding:44px 28px;animation:rise .5s ease-out both}
+.sec .eyebrow{margin-bottom:14px}
+.sec h2{margin:0 0 8px;font:400 clamp(26px,3vw,32px)/1.2 "Noto Serif TC",serif;letter-spacing:.12em}
+.sec>p{margin:0 0 30px;color:var(--mute);font-size:14px}
+.card{border-top:.5px solid var(--metal);padding:18px 0}
+.card h3{margin:0;font:400 16px/1.5 "Noto Serif TC",serif;letter-spacing:.1em;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card .sub{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.kv{display:grid;grid-template-columns:5.5em 1fr;gap:6px 12px;font-size:14px;margin:14px 0 0}
+.kv dt{color:var(--mute);font:300 12px/2 var(--mono);font-style:italic;letter-spacing:.04em}.kv dd{margin:0}
+.meal{display:grid;grid-template-columns:3.4em 1fr;gap:4px 12px;padding:10px 0;border-bottom:.5px solid var(--metal);font-size:14px}
+.meal[data-jump]:hover{background:color-mix(in srgb,var(--dust) 25%,transparent)}
+.meal .mk{font:300 12px var(--mono);font-style:italic;color:var(--mute);padding-top:3px}
+.meal small{display:block;color:var(--mute);font-size:12.5px}
+table.money{width:100%;border-collapse:collapse;font-size:14px}
+table.money td{padding:10px 0;border-bottom:.5px solid var(--metal)}
+table.money td:last-child{text-align:right;white-space:nowrap;font-family:var(--mono);font-weight:300;letter-spacing:.02em}
+table.money tr.sum td{border-bottom:1px solid var(--ink);font-weight:400}
+.bar{display:flex;height:6px;border:.5px solid var(--metal);margin:16px 0 10px}
+.bar i{display:block;height:100%;border-right:.5px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--c);border:.5px solid var(--metal);vertical-align:0}
+.todo label{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:.5px solid var(--metal);cursor:pointer;font-size:15px}
+.todo input{appearance:none;width:18px;height:18px;margin-top:5px;border:.75px solid var(--mute);border-radius:50%;flex:none;background:transparent;transition:background .5s ease-out}
+.todo input:checked{background:radial-gradient(circle,var(--ink) 38%,transparent 42%)}
+.todo input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.todo .done>span{text-decoration:line-through;text-decoration-thickness:.5px;color:var(--mute)}
+.todo small{display:block;color:var(--mute);font-size:13px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btns a{flex:1 1 auto;text-align:center;text-decoration:none;border:.5px solid var(--metal);border-radius:2px;padding:11px 14px;font-size:14px;min-height:44px;transition:background .5s ease-out,border-color .5s ease-out}
+.btns a.pri{border-color:var(--ink)}
+.btns a:hover{background:var(--dust);border-color:var(--mute);color:#18181B}
+.sheet{position:fixed;z-index:1000;right:24px;bottom:24px;width:min(460px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow:auto;border-radius:2px;padding:28px;transform:translateY(8px);opacity:0;pointer-events:none;transition:opacity .5s ease-out,transform .5s ease-out}
+.sheet.open{transform:none;opacity:1;pointer-events:auto}
+.sheet .x{position:sticky;top:0;float:right;border:.5px solid var(--metal);background:transparent;border-radius:50%;width:40px;height:40px;font-size:18px;font-weight:300;line-height:1;color:var(--mute);transition:background .5s ease-out}
+.sheet .x:hover{background:var(--dust);color:#18181B}
+.sheet .meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font:300 12px var(--mono);font-style:italic;color:var(--mute);letter-spacing:.04em}
+.sheet h2{margin:12px 0 10px;font:400 20px/1.4 "Noto Serif TC",serif;letter-spacing:.1em;padding-right:44px}
+.sheet .desc{margin:0 0 6px;font-size:14.5px}
+.sheet h4{margin:26px 0 8px;font:300 11px var(--mono);font-style:italic;letter-spacing:.06em;color:var(--mute);padding-bottom:8px;border-bottom:.5px solid var(--metal)}
+.sheet ul{margin:0;padding-left:16px;font-size:14px}.sheet li{margin:4px 0}.sheet li::marker{color:var(--metal)}
+.opt{padding:9px 0;border-bottom:.5px solid var(--metal);font-size:14px}.opt small{display:block;color:var(--mute);font-size:12.5px}
+.backup{border-left:1px solid var(--metal);padding:4px 0 4px 14px;font-size:14px}
+@media(max-width:600px){.sheet{left:0;right:0;bottom:0;width:100%;max-height:85vh;padding:24px 20px}.kv{grid-template-columns:5em 1fr}}
+</style>
+<div class="sheet glass" id="sheet" role="dialog" aria-modal="false" aria-labelledby="shT"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const DAYS=[
+{d:'12/24',w:'四',c:'台北 → 上海',h:'出發日',s:'下午從桃園出發，在浦東轉機到法蘭克福。',it:[
+ {t:'12:00',k:'note',n:'機捷到桃園機場第二航廈',ll:null,p:'搭機捷到 A13 機場第二航廈站。',tips:['國際線建議起飛前 3 小時到','行李直掛法蘭克福，報到時跟櫃台確認一下']},
+ {t:'15:00',k:'fly',n:'MU5008 桃園 T2 → 浦東 T1',ll:[25.0777,121.2328],q:'Taoyuan International Airport Terminal 2',ok:1,p:'17:05 抵達浦東，行李直掛。',info:[['機票','NT$17,912（來回）'],['航空','中國東方航空']]},
+ {t:'17:05',k:'note',n:'浦東轉機，等 7 小時 40 分',ll:[31.1443,121.8083],q:'Shanghai Pudong International Airport Terminal 1',p:'轉機時間很長，找好休息區或貴賓室。',tips:['轉機手續、要不要入境的規定，出發前跟東航再確認一次','行動電源帶在身上，不能托運']},
+ {t:'00:45',tn:'12/25',k:'fly',n:'MU219 浦東 → 法蘭克福 T3',ll:[31.1443,121.8083],q:'Shanghai Pudong International Airport',ok:1,p:'夜班機，05:45 抵達。機上盡量睡。'}
+]},
+{d:'12/25',w:'五',c:'法蘭克福 → 加爾米施',h:'聖誕節，抵達德國',s:'清晨落地，搭 ICE 南下到阿爾卑斯山腳，跟朋友會合。',flag:'聖誕節很多店休息，餐廳也容易客滿。晚餐最好跟朋友先訂位。',it:[
+ {t:'05:45',k:'fly',n:'抵達法蘭克福機場 T3',ll:[50.0379,8.5622],q:'Frankfurt Airport Terminal 3',ok:1,p:'入境、領行李，再去長途火車站（Fernbahnhof）。',tips:['機場到長途站要走一段，預留 30 分鐘以上']},
+ {t:'08:51',k:'train',n:'ICE 513 + RB6 → Garmisch-Partenkirchen',ll:[50.0530,8.5703],q:'Frankfurt (Main) Flughafen Fernbahnhof',todo:'當天買',p:'13:55 抵達。在慕尼黑換 RB6。',info:[['出發','Frankfurt Flughafen Fernbf 08:51'],['抵達','Garmisch-Partenkirchen 13:55'],['車票','當天在 DB Navigator 買']],tips:['聖誕節班次可能調整，前一晚先在 DB Navigator 查一次','ICE 越接近出發越貴，可以看一下 Sparpreis'],b:'如果錯過，慕尼黑往 Garmisch 的 RB6 大約每小時一班。'},
+ {t:'14:15',k:'stay',n:'Agoda 公寓（近車站）',ll:[47.4920,11.0985],q:'Garmisch-Partenkirchen Bahnhof',ok:1,p:'「Modern & zentral Balkonwohnung nähe Bahnhof」，5 個人住一間。',info:[['住宿','12/25–12/26，1 晚'],['費用','合計約 NT$12,000（5 人分攤，暫估）'],['平台','Agoda']]},
+ {t:'15:30',k:'walk',n:'Partenkirchen 路德維希街',ll:[47.4917,11.1035],q:'Ludwigstraße Garmisch-Partenkirchen',p:'彩繪壁畫老屋的老街，慢慢散步，順便看楚格峰的天氣。',opts:[['看點',[['外牆壁畫（Lüftlmalerei）','巴伐利亞傳統'],['聖誕裝飾','12/25 很安靜']]]]},
+ {t:'16:30',k:'note',n:'買明天楚格峰的票',ll:[47.4910,11.0950],q:'Zugspitzbahn Garmisch-Partenkirchen',todo:'今天買',p:'楚格峰的票前一天一起買（官網或售票處）。',tips:['夏季來回是 €78，冬季票價以 zugspitze.de 為準','先看官網的山頂攝影機和天氣']},
+ {t:'18:30',k:'food',n:'巴伐利亞晚餐（Gasthof Fraundorfer）',ll:[47.4912,11.1047],q:'Gasthof Fraundorfer Garmisch-Partenkirchen',p:'老牌巴伐利亞餐館，人多一起吃最適合。今天的一頓好餐。',opts:[['推薦餐點',[['烤豬腳 Schweinshaxe','外皮酥脆'],['Obatzda 起司抹醬 + 蝴蝶餅','配啤酒'],['Kaiserschmarrn 皇帝煎餅','甜點']]]],b:'客滿的話，車站附近的啤酒館或超市買熟食回公寓煮。'}
+]},
+{d:'12/26',w:'六',c:'楚格峰 → 薩爾斯堡',h:'德國最高峰，下午進奧地利',s:'早上上楚格峰看雪，下午搭火車去薩爾斯堡。',it:[
+ {t:'08:30',k:'train',n:'齒軌列車上楚格峰',ll:[47.4910,11.0950],q:'Zugspitzbahn Talstation Garmisch-Partenkirchen',p:'從 Garmisch 搭齒軌列車上山，最後一段換冰河纜車。下山可以改搭 Eibsee 纜車，就是環狀路線。',info:[['票','12/25 先買好'],['海拔','2,962 m']],tips:['山頂可能零下 10 度以下，hardshell、毛帽、手套都要帶','膝蓋：上下山都坐車，在山頂平台走走就好']},
+ {t:'10:00',k:'sight',n:'楚格峰山頂',ll:[47.4211,10.9853],q:'Zugspitze summit',p:'德國最高點，天氣好能看到四個國家的山。',opts:[['在山頂可以做',[['金色十字架觀景台','經典照'],['冰河平台（Zugspitzplatt）','雪地散步'],['山頂餐廳喝熱湯','暖身體']]]],b:'天氣差或停駛：改去 Partnachklamm 峽谷（冬季結冰，開放狀況以官網為準），或在鎮上咖啡廳慢慢待。'},
+ {t:'13:00',k:'train',n:'Eibsee 纜車下山 → 回 Garmisch',ll:[47.4570,10.9900],q:'Seilbahn Zugspitze Eibsee',p:'下山後搭巴士或齒軌列車回 Garmisch 拿行李。'},
+ {t:'14:30',k:'train',n:'Garmisch → 薩爾斯堡（經慕尼黑）',ll:[47.4914,11.0960],q:'Garmisch-Partenkirchen Bahnhof',todo:'當天買',p:'大約 3.5–4 小時，在慕尼黑轉車。',tips:['可以比較一下 Bayern-Ticket（區域車可以一路坐到 Salzburg Hbf）跟一般票'],info:[['抵達','Salzburg Hbf 大約 18:00–18:30']]},
+ {t:'18:30',k:'stay',n:'YoHo International Youth Hostel',ll:[47.8076,13.0482],q:'YoHo International Youth Hostel Salzburg',ok:1,p:'6 人房，車站走過去大概 10 分鐘。',info:[['住宿','12/26–12/28，2 晚'],['費用','NT$3,648（已付）']]},
+ {t:'19:30',k:'food',n:'Augustiner Bräustübl 啤酒館',ll:[47.8058,13.0349],q:'Augustiner Bräustübl Salzburg',p:'修道院自釀啤酒，超大啤酒廳。自己拿杯子、付錢、到木桶接啤酒，再去小攤買吃的。',opts:[['推薦餐點',[['Märzen 啤酒（陶杯）','招牌'],['烤豬腳 Stelze','分量大'],['烤半雞 Brathendl','小攤買'],['蝴蝶餅 + 白蘿蔔片','下酒']]]],tips:['平日大約下午三點才開，週末跟假日早一點']},
+ {t:'21:00',k:'walk',n:'薩爾斯河畔夜晚散步',ll:[47.8021,13.0420],q:'Makartsteg Salzburg',p:'走 Makartsteg 橋看對岸舊城和城堡夜景，再走回旅館。'}
+]},
+{d:'12/27',w:'日',c:'哈修塔特 / 薩爾斯堡',h:'湖邊會合',s:'一早出發去哈修塔特，中午回薩爾斯堡，傍晚上城堡看夕陽。',flag:'時間要再確認：10:00–13:00 在哈修塔特，回薩爾斯堡大約要 2.5 小時，所以「兩個人逛到 15:00」不太可能。今天是週日，班次比較少，前一晚用 ÖBB / Scotty 查好。',it:[
+ {t:'07:00',k:'bus',n:'150 號巴士 → Bad Ischl',ll:[47.8128,13.0456],q:'Salzburg Hauptbahnhof',p:'從薩爾斯堡車站出發，經過 Fuschlsee、Wolfgangsee，大約 1.5 小時到 Bad Ischl。',tips:['跟司機說買到 Hallstatt 的票，Bad Ischl 換火車也能用（渡輪另外買）','車程風景蠻漂亮的，坐右邊看湖']},
+ {t:'08:40',k:'train',n:'Bad Ischl → Hallstatt 車站',ll:[47.7118,13.6304],q:'Bad Ischl Bahnhof',p:'火車大約 20–30 分鐘。Hallstatt 車站在湖的對岸。'},
+ {t:'09:15',k:'boat',n:'渡輪過湖到舊城',ll:[47.5580,13.6629],q:'Hallstatt Bahnhof',p:'渡輪會配合火車時間開。船上就能拍到小鎮全景。'},
+ {t:'10:00',k:'sight',n:'會合・哈修塔特舊城',ll:[47.5622,13.6493],q:'Marktplatz Hallstatt',p:'10:00–13:00。小鎮很小，慢慢走就好。',opts:[['可以去',[['明信片角度觀景點','鎮北邊 Seestraße'],['市集廣場 Marktplatz','彩色老屋'],['天主堂 + 人骨小屋','冬季開放時間短'],['Skywalk 世界遺產觀景台','纜車冬季營運請看官網']]],['必買',[['哈修塔特鹽','鹽礦商店'],['鹽浴球、香草鹽','輕好帶']]],['推薦餐點',[['湖魚 Reinanke / 紅點鮭','湖邊餐廳'],['熱可可或 Glühwein','暖手']]]],b:'下雪路滑：留在市集廣場一帶，找間湖景咖啡廳坐著聊天。'},
+ {t:'13:00',k:'train',n:'回薩爾斯堡（渡輪 → 火車 → 150 巴士）',ll:[47.5622,13.6493],q:'Hallstatt Schiffsstation Markt',p:'大約 15:30 回到薩爾斯堡。'},
+ {t:'15:45',k:'sight',n:'城堡看夕陽 Hohensalzburg',ll:[47.7949,13.0476],q:'Hohensalzburg Fortress',p:'搭城堡纜車上去，12 月底大約 16:20 日落，看整座城跟山慢慢變暗。',tips:['纜車上下，不用爬坡，對膝蓋比較好']},
+ {t:'17:00',k:'shop',n:'聖誕市集（大教堂廣場）',ll:[47.7980,13.0470],q:'Salzburger Christkindlmarkt Domplatz',p:'12/27 營業到 20:30。',opts:[['推薦小吃',[['Glühwein 熱紅酒','杯子可以帶走'],['Bosna 熱狗','薩爾斯堡特色'],['Kiachl 炸麵餅','配酸菜或果醬']]],['必買',[['Mozartkugeln 莫札特巧克力球','Café Fürst 是元祖'],['手工聖誕吊飾','木頭、玻璃']]]]},
+ {t:'18:30',k:'food',n:'Sternbräu 晚餐',ll:[47.8006,13.0428],q:'Sternbräu Salzburg',p:'舊城裡的老餐廳，吃完早點睡，明天一早的火車。',opts:[['推薦餐點',[['維也納炸豬排 Wiener Schnitzel','經典'],['Salzburger Nockerl 舒芙蕾','甜點、兩人份']]]]}
+]},
+{d:'12/28',w:'一',c:'薩爾斯堡 → 波札諾',h:'穿越阿爾卑斯，進義大利',s:'一路坐火車翻過布倫納山口，下午入住波札諾。',it:[
+ {t:'08:56',k:'train',n:'RJX 660 → Innsbruck',ll:[47.8128,13.0456],q:'Salzburg Hauptbahnhof',ok:1,p:'10:43 抵達 Innsbruck。',info:[['座位','33 車 45 號，靠窗，安靜車廂'],['車票','NT$1,297（整段，ÖBB）']]},
+ {t:'11:28',k:'train',n:'RJ 83 → Bressanone/Brixen',ll:[47.2633,11.4008],q:'Innsbruck Hauptbahnhof',ok:1,p:'12:55 抵達 Brixen。這班開往 Bologna，應該也會停 Bolzano。',info:[['座位','29 車 63 號，靠窗']],tips:['票只買到 Brixen：在 Brixen 下車換區間車，或補 Brixen → Bolzano 這段','過了布倫納山口坐右邊，看山谷']},
+ {t:'13:00',k:'train',n:'Brixen → Bolzano 區間車',ll:[46.7110,11.6528],q:'Bressanone station',p:'大約 30 分鐘。在 Brixen 車站可以買 Mobilcard。',info:[['Mobilcard','3 天 €30 / 7 天 €50，南提洛邦大眾運輸無限搭（含 Renon 纜車）']],tips:['3 天卡用 12/29–12/31，12/28 和 1/1 買單程；或一張 7 天卡全包'],b:'想先逛 Brixen：寄放行李，看一下大教堂廣場的聖誕市集再走。'},
+ {t:'14:00',k:'stay',n:'Ferrari Tower',ll:[46.4930,11.3623],q:'Ferrari Tower Bolzano Via del Macello 28',ok:1,p:'Via del Macello 28，離舊城大約 15 分鐘路程。房間有小廚房，大樓裡有餐廳。',info:[['住宿','12/28–1/1，4 晚'],['入住','14:00 起（要先告知抵達時間）'],['早餐','無']],tips:['先用 Booking.com 訊息告知抵達時間','確認取消期限']},
+ {t:'17:00',k:'shop',n:'波札諾聖誕市集（Waltherplatz）',ll:[46.4985,11.3540],q:'Waltherplatz Bolzano',p:'義大利最老的聖誕市集，開到 1/6。',opts:[['推薦小吃',[['Bozner Zelten 果乾麵包','當地聖誕甜點'],['熱蘋果汁 / Glühwein','暖身'],['Speckknödel 培根丸子','攤位就有']]]]},
+ {t:'19:00',k:'food',n:'Batzenhäusl 晚餐',ll:[46.5013,11.3544],q:'Batzenhäusl Bolzano',p:'波札諾很老的小酒館，南提洛家常菜。',opts:[['推薦餐點',[['Knödel 丸子拼盤','菠菜、起司、培根'],['Lagrein 紅酒','在地品種']]]],b:'客滿：Obstplatz 旁邊的 Hopfen & Co.'}
+]},
+{d:'12/29',w:'二',c:'波札諾・Renon 高原',h:'坐纜車上高原看多洛米蒂',s:'不用早起。纜車上 Renon 高原，搭小火車慢慢晃，從北邊看整排多洛米蒂。',it:[
+ {t:'09:30',k:'train',n:'Renon 纜車 → Oberbozen',ll:[46.4989,11.3624],q:'Funivia del Renon Bolzano',p:'離住的地方很近，纜車大約 12 分鐘上到 Oberbozen。Mobilcard 可以搭。',info:[['單程','€8（有 Mobilcard 免費）']]},
+ {t:'10:15',k:'train',n:'Renon 小火車 → Klobenstein',ll:[46.5300,11.3780],q:'Soprabolzano Oberbozen Rittnerbahn',p:'百年窄軌小火車，沿路一直看到多洛米蒂。'},
+ {t:'11:00',k:'hike',n:'Earth Pyramids 土金字塔 + 觀景步道',ll:[46.5530,11.4540],q:'Earth Pyramids Ritten Lengmoos',p:'Klobenstein 附近的平緩步道，可以看到 Schlern、Rosengarten 一整排山。今天的安靜觀景點。',tips:['步道有一段下坡，膝蓋不舒服就在 Lengmoos 觀景台看就好','雪地路滑，鞋子防水夠，走慢一點'],b:'積雪太深：在 Oberbozen 車站附近的平路散步、找間咖啡廳看山。'},
+ {t:'13:00',k:'food',n:'高原上吃午餐',ll:[46.5470,11.4610],q:'Collalbo Klobenstein restaurant',p:'Klobenstein 鎮上找間小餐館或咖啡廳。',opts:[['推薦餐點',[['Kaiserschmarrn','南提洛版'],['大麥湯 Gerstsuppe','暖胃']]]]},
+ {t:'15:30',k:'shop',n:'Obstplatz 水果市場',ll:[46.5003,11.3519],q:'Piazza delle Erbe Bolzano',p:'回市區逛老市場和拱廊街 Laubengasse。',opts:[['必買',[['Speck 煙燻火腿','真空包裝才好帶回台灣前請確認規定'],['Schüttelbrot 脆麵包','輕又耐放'],['南提洛葡萄酒','Gewürztraminer、Lagrein']]]]}
+]},
+{d:'12/30',w:'三',c:'Seiser Alm',h:'歐洲最大高山草原的雪景',s:'搭巴士和纜車上 Seiser Alm，在平坦的雪地步道上看 Langkofel 和 Schlern。',it:[
+ {t:'08:30',k:'bus',n:'巴士 → Seis am Schlern',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'從波札諾坐巴士大約 45 分鐘到 Seis（Mobilcard 可搭）。',tips:['前一天在 südtirolmobil 查好班次']},
+ {t:'09:30',k:'train',n:'Seiser Alm 纜車 → Compatsch',ll:[46.5418,11.5658],q:'Seiser Alm Bahn Talstation Seis',p:'纜車不包含在 Mobilcard，要另外買票。'},
+ {t:'10:00',k:'hike',n:'Seiser Alm 冬季健行步道',ll:[46.5550,11.6219],q:'Compatsch Alpe di Siusi',p:'整片高原很平，步道有壓雪整理，不用冰爪。這趟最想要的雪地健行就在這裡。',tips:['選平路來回，不走陡坡；可以帶護膝','太陽很大，戴墨鏡、擦防曬'],opts:[['推薦路線',[['Compatsch 周邊平緩環線','走多少算多少'],['往山屋方向來回','路況以當地告示為準']]]],b:'天氣差：改去 Brixen 逛老城和大教堂，有空再去 Acquarena 泡水。'},
+ {t:'12:30',k:'food',n:'山屋午餐',ll:[46.5560,11.6280],q:'Rifugio Alpe di Siusi Compatsch',p:'看著山吃飯，今天的一頓好餐。',opts:[['推薦餐點',[['Kaiserschmarrn + 越橘果醬','山屋招牌'],['Speckknödel 湯','暖身'],['熱巧克力','']]]]},
+ {t:'15:00',k:'bus',n:'纜車下山、巴士回波札諾',ll:[46.5418,11.5658],q:'Seis am Schlern',p:'17:00 前回到市區，晚上自己煮或簡單吃。'}
+]},
+{d:'12/31',w:'四',c:'波札諾',h:'慢慢過、跨年',s:'睡飽，看冰人奧茲，傍晚坐 Kohlern 纜車看城市，晚上隨興跨年。',it:[
+ {t:'10:30',k:'sight',n:'南提洛考古博物館（冰人奧茲）',ll:[46.5000,11.3487],q:'South Tyrol Museum of Archaeology Bolzano',p:'5,000 年前的冰人木乃伊，下雨天也適合。',tips:['12/31 開放時間可能比較短，前一天看官網']},
+ {t:'14:30',k:'train',n:'Kohlern 纜車',ll:[46.4830,11.3650],q:'Funivia del Colle Bolzano',p:'世界最早的客運纜車之一，從上面往下看波札諾和整個山谷（Mobilcard 可搭）。另一個角度的安靜觀景點。',b:'不想出門：在 Ferrari Tower 陽台看山也很好。'},
+ {t:'18:30',k:'food',n:'跨年晚餐',ll:[46.5006,11.3524],q:'Hopfen & Co Bolzano',p:'Hopfen & Co. 自釀啤酒館，或聖誕市集攤位吃。',opts:[['推薦餐點',[['自釀啤酒 + 烤豬肋','Hopfen & Co.'],['Gulasch 燉牛肉','配麵包']]]],tips:['跨年夜餐廳很搶手，最好先訂']},
+ {t:'22:00',k:'note',n:'跨年：小酒吧或 Waltherplatz',ll:[46.4985,11.3540],q:'Waltherplatz Bolzano',p:'隨興決定：找間小酒吧自己放空，或去 Waltherplatz 看熱鬧倒數。',opts:[['兩種過法',[['安靜','舊城小酒吧一杯 Lagrein'],['熱鬧','聖誕市集的跨年活動']]]]}
+]},
+{d:'1/1',w:'五',c:'波札諾 → 米蘭',h:'新年，南下米蘭',s:'坐火車經維洛那到米蘭，晚上看大教堂。',flag:'新年當天很多店和超市沒開，早餐和水前一天先買好。',it:[
+ {t:'10:00',k:'train',n:'Bolzano → Brixen 區間車',ll:[46.4967,11.3580],q:'Bolzano railway station',p:'大約 30 分鐘。或者先確認 RJ 81 有沒有停 Bolzano，有的話直接在 Bolzano 上車。',tips:['不在票面起站上車前，先查 ÖBB 規定'],b:'區間車有誤點的話，直接在 Bolzano 搭下一班往 Verona 的車。'},
+ {t:'10:56',k:'train',n:'RJ 81 → Verona Porta Nuova',ll:[46.7110,11.6528],q:'Bressanone station',ok:1,p:'12:56 抵達 Verona。',info:[['座位','29 車 73 號，靠窗'],['車票','NT$1,165（整段，ÖBB）']]},
+ {t:'14:02',k:'train',n:'Frecciarossa 9732 → 米蘭中央車站',ll:[45.4290,10.9827],q:'Verona Porta Nuova',ok:1,p:'Premium 車廂，15:16 抵達。轉車有 1 小時，在車站吃個簡單午餐。'},
+ {t:'15:30',k:'stay',n:'Ostello Bello Milano Centrale',ll:[45.4845,9.2066],q:'Ostello Bello Milano Centrale',ok:1,p:'中央車站走路幾分鐘，5 人混合房。',info:[['住宿','1/1–1/3，2 晚'],['費用','NT$3,443（已付，不可退）']]},
+ {t:'17:30',k:'sight',n:'米蘭大教堂 + 艾曼紐二世迴廊',ll:[45.4642,9.1916],q:'Duomo di Milano',p:'地鐵 M3 從 Centrale 到 Duomo。先看夜晚的大教堂外觀。',opts:[['可以做',[['迴廊地板的公牛馬賽克','腳跟轉一圈'],['大教堂廣場夜景','']]]]},
+ {t:'19:30',k:'food',n:'米蘭菜晚餐',ll:[45.4640,9.1880],q:'trattoria milanese Milano',p:'找傳統 trattoria，今天的一頓好餐。',opts:[['推薦餐點',[['番紅花燉飯 Risotto alla Milanese','招牌'],['米蘭炸小牛排 Cotoletta','帶骨'],['燉牛膝 Ossobuco','可以配燉飯']]]],tips:['1/1 很多餐廳休息，先上網確認或訂位']}
+]},
+{d:'1/2',w:'六',c:'米蘭',h:'米蘭一整天',s:'屋頂、最後的晚餐、Brera、運河區喝 aperitivo。',it:[
+ {t:'09:30',k:'sight',n:'大教堂屋頂',ll:[45.4642,9.1916],q:'Duomo di Milano Terraces',todo:'先訂票',p:'在尖塔間散步，天氣好看得到阿爾卑斯山。',tips:['官網預約，搭電梯上去比較輕鬆']},
+ {t:'11:00',k:'shop',n:'Luini 炸麵包',ll:[45.4656,9.1915],q:'Luini Milano',p:'大教堂旁邊的老店，排隊很快。',opts:[['推薦',[['Panzerotto 番茄起司','經典'],['甜的 Panzerotto','巧克力口味']]]]},
+ {t:'13:30',k:'sight',n:'最後的晚餐（恩寵聖母教堂）',ll:[45.4660,9.1709],q:'Santa Maria delle Grazie Milano',todo:'先訂票',p:'達文西壁畫，一場只有 15 分鐘，一定要先訂。',b:'訂不到：改去 Brera 美術館（Pinacoteca di Brera）。'},
+ {t:'15:30',k:'walk',n:'Brera 區散步',ll:[45.4720,9.1880],q:'Brera Milano',p:'石板小路、小店、咖啡廳，米蘭最有味道的一區。',opts:[['必買',[['潘娜朵妮 Panettone','聖誕季限定、送禮'],['義大利咖啡粉 / 摩卡壺','']]]]},
+ {t:'18:00',k:'food',n:'運河區 aperitivo',ll:[45.4520,9.1770],q:'Darsena Navigli Milano',p:'點一杯 Aperol Spritz 或 Negroni sbagliato 就附小點心，米蘭人的晚餐前儀式。'},
+ {t:'21:00',k:'note',n:'回旅館整理行李',ll:[45.4845,9.2066],q:'Ostello Bello Milano Centrale',p:'明天一早去機場，買好機場快線票。'}
+]},
+{d:'1/3',w:'日',c:'米蘭 → 回程',h:'回家',s:'早上搭機場快線，中午起飛。',it:[
+ {t:'08:30',k:'train',n:'Malpensa Express → 馬爾彭薩 T1',ll:[45.4860,9.2042],q:'Milano Centrale',p:'中央車站出發，大約 50 分鐘。預留時間，09:30 左右到機場。',tips:['車票可以在 Trenord app 或車站機器買']},
+ {t:'12:20',k:'fly',n:'MU5014 馬爾彭薩 T1 → 西安 T5',ll:[45.6270,8.7111],q:'Milan Malpensa Airport Terminal 1',ok:1,p:'1/4 05:50 抵達西安，行李直掛。',tips:['退稅單要在馬爾彭薩辦好']}
+]},
+{d:'1/4',w:'一',c:'西安 → 上海 → 台北',h:'回到台灣',s:'兩次轉機，下午兩點回到桃園。',it:[
+ {t:'08:00',k:'fly',n:'MU2295 西安 → 浦東',ll:[34.4471,108.7516],q:"Xi'an Xianyang International Airport Terminal 5",ok:1,p:'轉機 2 小時 10 分，10:20 抵達浦東。'},
+ {t:'12:10',k:'fly',n:'MU5007 浦東 → 桃園 T2',ll:[31.1443,121.8083],q:'Shanghai Pudong International Airport Terminal 1',ok:1,p:'轉機 1 小時 50 分，14:00 抵達桃園。'},
+ {t:'14:00',k:'note',n:'機捷回家',ll:[25.0777,121.2328],q:'Taoyuan International Airport Terminal 2',p:'A13 搭機捷回家。'}
+]}
+];
+const G=[
+ [['metro','約 40 分','搭機捷到 A13 機場第二航廈','Taipei Main Station'],['fly','2 小時 05 分','桃園 → 浦東'],['walk','轉機 7 小時 40 分','行李直掛，跟著「國際轉機」指標走'],['fly','約 12 小時','浦東 → 法蘭克福，夜班機']],
+ [null,['walk','30–40 分','從 T3 搭 SkyLine 到 T1，再走到長途火車站，第一次走要多留時間'],['train','約 5 小時','ICE 坐到慕尼黑，換 RB6 到 Garmisch'],['walk','5 分','出車站走到公寓'],['walk','15 分','往東走到 Partenkirchen 老街'],['walk','15 分','走回車站旁邊的楚格峰售票處'],['walk','15 分','往東走回 Ludwigstraße']],
+ [['walk','5 分','公寓走到車站旁邊的楚格峰站','Garmisch-Partenkirchen Bahnhof'],['cable','約 75 分','齒軌列車到 Zugspitzplatt，再換冰河纜車上山頂'],['cable','10 分','Seilbahn Zugspitze 一路降到 Eibsee，風景最好的一段'],['train','約 40 分','Eibsee 搭齒軌列車回 Garmisch，回公寓拿行李'],['train','3.5–4 小時','在慕尼黑換車；Bayern-Ticket 可以坐到 Salzburg Hbf'],['walk','10 分','出車站往南走到 YoHo'],['walk','20 分','過 Salzach 河往 Mülln 走，晚上路燈很亮'],['walk','15 分','沿著河岸走到 Makartsteg']],
+ [['walk','10 分','YoHo 走到 Salzburg Hbf 巴士站','YoHo International Youth Hostel Salzburg'],['bus','約 90 分','150 號巴士，坐右邊看 Fuschlsee、Wolfgangsee'],['train','20–30 分','Bad Ischl 換火車，車票可以沿用'],['boat','10 分','渡輪會配合火車時間開，船上就看得到小鎮全景'],['walk','3 分','下船就是舊城'],['bus','約 2.5 小時','渡輪 → 火車 → 150 號巴士回薩爾斯堡'],['bus','15 分','Hbf 搭市區巴士到舊城，再坐城堡纜車 1 分鐘上山'],['cable','5 分','城堡纜車下山，走到大教堂廣場'],['walk','5 分','穿過舊城小巷到 Griesgasse']],
+ [['walk','10 分','YoHo 走到 Salzburg Hbf','YoHo International Youth Hostel Salzburg'],['train','1 小時 47 分','RJX 660，08:56 → 10:43，33 車 45 號'],['train','1 小時 27 分','Innsbruck 換車有 45 分鐘；RJ 83 11:28 → 12:55'],['train','30 分 + 步行 12 分','Brixen 換區間車到 Bolzano，出站往東南走到 Ferrari Tower'],['walk','15 分','往北走進舊城到 Waltherplatz'],['walk','5 分','穿過拱廊街到 Batzenhäusl']],
+ [['walk','8 分','Ferrari Tower 走到 Renon 纜車站','Ferrari Tower Bolzano Via del Macello 28'],['cable','12 分','纜車上 Oberbozen，坐窗邊看山谷'],['train','18 分 + 步行 30 分','小火車到 Klobenstein，沿著平緩步道走到 Lengmoos 觀景點'],['walk','30 分','走回 Klobenstein 鎮上'],['cable','約 40 分','小火車 + 纜車回市區，走到 Obstplatz']],
+ [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['bus','45–50 分','往 Seis am Schlern 的巴士，Mobilcard 可以搭'],['cable','15 分','Seiser Alm 纜車上 Compatsch，要另外買票'],['walk','依體力','平坦的壓雪步道，隨時可以折返'],['bus','約 70 分','走回纜車站 → 下山 → 巴士回 Bolzano']],
+ [['walk','15 分','Ferrari Tower 走到博物館','Ferrari Tower Bolzano Via del Macello 28'],['bus','15 分','搭市區巴士到 Kohlern 纜車站（Ponte Campiglio）'],['bus','20 分','纜車下山，巴士回舊城'],['walk','3 分','走到 Waltherplatz']],
+ [['walk','12 分','帶行李從 Ferrari Tower 走到 Bolzano 車站','Ferrari Tower Bolzano Via del Macello 28'],['train','30 分','區間車到 Brixen（要不要坐這段，看 RJ 81 有沒有停 Bolzano）'],['train','2 小時','RJ 81 10:56 → 12:56，29 車 73 號'],['train','1 小時 14 分 + 步行 5 分','Frecciarossa 9732，到 Centrale 走到旅館'],['metro','10 分','M3 黃線 Centrale → Duomo'],['walk','10 分','往迴廊另一側找餐廳']],
+ [['metro','10 分','M3 黃線 Centrale → Duomo','Ostello Bello Milano Centrale'],['walk','2 分','大教堂旁邊就是'],['metro','15 分','M1 紅線 Duomo → Conciliazione，再走 5 分鐘'],['metro','15 分','M1 到 Cadorna 換 M2 → Lanza，或直接走 20 分鐘'],['metro','15 分','M2 綠線 Lanza → Porta Genova'],['metro','20 分','M2 綠線 Porta Genova → Centrale']],
+ [['walk','5 分','旅館走到中央車站','Ostello Bello Milano Centrale'],['train','約 50 分','Malpensa Express 直達 T1']],
+ [['walk','轉機 2 小時 10 分','05:50 抵達西安，行李直掛'],['fly','2 小時 20 分 + 轉機 1 小時 50 分','西安 → 浦東，轉國際線'],['metro','約 20 分','A13 搭機捷回家']]
+];
+DAYS.forEach((d,di)=>d.it.forEach((it,i)=>it.g=(G[di]||[])[i]||null));
+const ICON={walk:'<circle cx="9" cy="3" r="1.5"/><path d="M8 7l-2 5 2 1 1 4M8 7l3 2 2 3M6 12l-1 5"/>',train:'<rect x="4" y="2" width="10" height="11" rx="2"/><path d="M4 9h10M6 16l-1 2M12 16l1 2"/><circle cx="7" cy="11" r=".5"/><circle cx="11" cy="11" r=".5"/>',bus:'<rect x="3" y="2" width="12" height="12" rx="2"/><path d="M3 8h12M6 14v2M12 14v2"/>',cable:'<path d="M1 3l16 4"/><path d="M9 5v3"/><rect x="5" y="8" width="8" height="7" rx="1.5"/>',boat:'<path d="M2 12h14l-2 4H4z"/><path d="M9 3v9M9 4l4 5H9"/>',metro:'<rect x="4" y="2" width="10" height="12" rx="3"/><path d="M4 9h10M6 14l-2 3M12 14l2 3"/>',fly:'<path d="M2 10l14-6-4 12-3-5z"/>'};
+const MODE={walk:'步行',train:'火車',bus:'巴士',cable:'纜車',boat:'渡輪',metro:'捷運',fly:'飛行'};
+const TODO=[
+ ['ferrari','告知 Ferrari Tower 抵達時間、確認取消期限','Booking.com 訊息'],
+ ['zug','12/25 買楚格峰的票','zugspitze.de，先看天氣'],
+ ['db','12/25 買 ICE 513 + RB6 車票','DB Navigator'],
+ ['hall','查好 12/27 早上 150 號巴士和回程班次','週日班次少；Scotty / ÖBB'],
+ ['rj','確認 RJ 83、RJ 81 有沒有停 Bolzano','決定怎麼往返 Brixen'],
+ ['mobil','買 Mobilcard（3 天或 7 天）','Brixen 或 Bolzano 車站'],
+ ['cena','訂最後的晚餐','訂不到就改去 Brera 美術館'],
+ ['duomo','訂米蘭大教堂屋頂','官網'],
+ ['nye','訂 12/31 跨年晚餐（看想不想）',''],
+ ['mu','跟東航確認浦東、西安轉機規定','']
+];
+const T={fly:'航班',train:'火車',bus:'巴士',boat:'渡輪',stay:'住宿',sight:'景點',food:'吃飯',shop:'逛街',walk:'散步',hike:'雪地健行',note:'提醒'};
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gdir=(o,d,m)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+(m||'transit');
+const STAYS=[
+ {n:'Agoda 公寓（Garmisch-Partenkirchen）',d:'12/25–12/26 · 1 晚',q:'Garmisch-Partenkirchen Bahnhof',info:[['位置','車站走路約 5 分鐘'],['人數','跟朋友 5 人住一間'],['費用','合計約 NT$12,000（暫估，5 人分攤）']]},
+ {n:'YoHo International Youth Hostel',d:'12/26–12/28 · 2 晚',q:'YoHo International Youth Hostel Salzburg',info:[['房型','6 人房'],['費用','NT$3,648（已付）'],['位置','Salzburg Hbf 走路約 10 分鐘']]},
+ {n:'Ferrari Tower（Bolzano）',d:'12/28–1/1 · 4 晚',q:'Ferrari Tower Bolzano Via del Macello 28',info:[['地址','Via del Macello 28, Bolzano'],['入住','14:00 起，要先告知抵達時間'],['設備','小廚房、陽台看山，大樓裡有餐廳；不含早餐'],['位置','離舊城、Renon 纜車都很近']]},
+ {n:'Ostello Bello Milano Centrale',d:'1/1–1/3 · 2 晚',q:'Ostello Bello Milano Centrale',info:[['房型','5 人混合房'],['費用','NT$3,443（已付，不可退）'],['位置','中央車站走路幾分鐘']]}
+];
+const RATE=36.5;
+const MONEY=[['機票 東航來回',17912,'#18181B'],['火車（已訂 2 段）',1297+1165,'#5a5c61'],['住宿（已知 3 間）',3648+3443+2400,'#8C8F94'],['其他交通（ICE、巴士、楚格峰、Mobilcard、纜車，約 €330）',Math.round(330*RATE),'#C5C8CE'],['吃飯（每天一頓好餐，約 €55/天 × 10）',Math.round(550*RATE),'#D5DAE0'],['門票、雜支（約 €80）',Math.round(80*RATE),'#3a3b40']];
+const PACK=[
+ ['證件與錢',[['passport','護照','效期 6 個月以上'],['ticket','機票、住宿、火車票','ÖBB app、Booking.com 截圖存手機'],['eur','歐元現金','山屋、市集攤位有些只收現金'],['card','信用卡 2 張','一張放身上、一張放行李'],['insure','旅平險、海外急難電話','截圖'],['copy','護照影本','跟正本分開放']]],
+ ['電子產品',[['phone','手機、充電線',''],['power','行動電源','只能放手提，冷天掉電快'],['plug','歐規轉接頭（C／F 型）','德、奧、義都用圓形兩孔'],['sim','歐洲 eSIM','出發前先裝好'],['earphone','耳機','']]],
+ ['衣服（山上零下 10 度、城市 0–8°C）',[['shell','Hardshell 外套','已經有'],['down','輕羽絨或刷毛中層','洋蔥式穿法'],['heattech','發熱衣褲 2–3 套',''],['pants','保暖長褲',''],['boots','防水登山鞋','已經有'],['socks','羊毛襪','日本買的那幾雙'],['glove','手套、毛帽、脖圍','montbell'],['sunglass','墨鏡','雪地反光很強'],['knee','護膝','下坡或走久了用']]],
+ ['盥洗與藥品',[['tooth','牙刷、牙膏','青年旅館不一定有'],['towel','快乾毛巾','青年旅館要租'],['skin','乳液、護唇膏、防曬','很乾'],['med','常備藥','感冒、腸胃、止痛'],['lock','掛鎖','青年旅館置物櫃用']]],
+ ['出發前一天',[['checkin','東航線上報到',''],['app','裝好 ÖBB、DB Navigator、Trenord、südtirolmobil',''],['charge','手機、行動電源充飽',''],['weigh','秤行李','']]]
+];
+const $=s=>document.querySelector(s);
+let cur=0,tab='plan',sel=null;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+cur=Math.min(store.get('eu-day',0),DAYS.length-1);
+const total=MONEY.reduce((a,b)=>a+b[1],0);
+$('#stats').innerHTML=[['12 天','12/24–1/4'],['4 國','德・奧・義・轉機'],['4 間','住宿都訂好'],['NT$'+(Math.round(total/1000)*1000).toLocaleString(),'暫估・預算 8 萬']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+const TABS=[['plan','行程'],['eat','吃什麼'],['move','交通'],['stay','住宿'],['money','預算'],['todo','待辦'],['pack','行李']];
+let mapOn=false,listOpen=true;
+const applyMap=()=>{document.body.classList.toggle('nomap',!mapOn);document.body.classList.toggle('mapfull',mapOn);if(mapOn){window.scrollTo(0,0);renderMapUI()}};
+/* Google Maps route links for a day, 5 stops per link (phones allow few waypoints) */
+function dayRoutes(d){const st=[];d.it.forEach((it,i)=>{if(it.q&&inMap(it.ll)&&(!st.length||st[st.length-1].q!==it.q))st.push({q:it.q,i})});
+ const out=[];for(let a=0;a<st.length-1;a+=4){const c=st.slice(a,a+5);if(c.length<2)break;const w=c.slice(1,-1).map(x=>x.q).join('|');
+  out.push({label:`${c[0].i+1}–${c[c.length-1].i+1}`,url:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(c[0].q)+'&destination='+encodeURIComponent(c[c.length-1].q)+(w?'&waypoints='+encodeURIComponent(w):'')})}
+ return out}
+const routeBtns=d=>{const r=dayRoutes(d);return r.length?`<div class="gmr"><span>Google Maps 路線</span>${r.map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`).join('')}</div>`:''};
+function renderMapUI(){if(!mapOn)return;const d=DAYS[cur];
+ $('#mdays').innerHTML=DAYS.map((x,i)=>`<button aria-selected="${i===cur}" data-mday="${i}"><b>${esc(x.d)}</b><span>週${esc(x.w)}・${esc(x.c.split(/[ ・→]/)[0])}</span></button>`).join('');
+ const ml=$('#mlist');ml.classList.toggle('open',listOpen);
+ ml.innerHTML=`<div class="mh"><div><div class="k">[ ${String(cur+1).padStart(2,'0')} / ${DAYS.length} ]　${esc(d.d)} 週${esc(d.w)} — ${esc(d.c)}</div><h3>${esc(d.h)}</h3>${routeBtns(d)}</div><button class="mx" id="mx" aria-label="收起當天行程">×</button></div><ol>${d.it.map((it,i)=>`<li class="${sel===i?'on':''}" data-mi="${i}"><span class="n${inMap(it.ll)?'':' x'}">${i+1}</span><span class="tm">${esc(it.t)}</span><span>${esc(it.n)}</span></li>`).join('')}</ol>`;
+ const on=$('#mdays [aria-selected=true]');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+ const li=ml.querySelector('li.on');if(li)li.scrollIntoView({block:'nearest'})}
+/* the part of the map not covered by the day list */
+/* ---------- real map (Leaflet + CARTO / OpenStreetMap) ---------- */
+const box=$('#map');
+const inMap=ll=>ll&&ll[0]>42&&ll[0]<52.5&&ll[1]>4&&ll[1]<17;
+const allPts=DAYS.flatMap(d=>d.it.filter(i=>inMap(i.ll)).map(i=>i.ll));
+const map=L.map('map',{zoomControl:false,attributionControl:true,zoomSnap:.5,tapTolerance:20,bounceAtZoomLimits:false}).setView([47,11.5],6);
+map.attributionControl.setPrefix(false);
+const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+let layer=L.layerGroup().addTo(map);
+function draw(){layer.clearLayers();const d=DAYS[cur];const pts=[];const seen={};
+ d.it.forEach((it,i)=>{if(!inMap(it.ll))return;pts.push(it.ll);
+  const m=L.marker(it.ll,{icon:L.divIcon({className:'',html:`<div class="lpin${sel===i?' on':''}">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]}),title:it.n,zIndexOffset:sel===i?1000:i});
+  m.on('click',()=>openItem(i));layer.addLayer(m)});
+ if(pts.length>1)layer.addLayer(L.polyline(pts,{color:dark()?'#C5C8CE':'#8C8F94',weight:2,opacity:.75,interactive:false}));
+ const sg=segOf(sel);if(sg){const ink=dark()?'#DECED0':'#18181B';
+  layer.addLayer(L.polyline([sg.a.ll,sg.b.ll],{color:dark()?'#18181B':'#F4F3EF',weight:9,opacity:.9,interactive:false}));
+  layer.addLayer(L.polyline([sg.a.ll,sg.b.ll],{color:ink,weight:5,opacity:1,interactive:false}));
+  const mid=[(sg.a.ll[0]+sg.b.ll[0])/2,(sg.a.ll[1]+sg.b.ll[1])/2];
+  layer.addLayer(L.marker(mid,{interactive:false,zIndexOffset:2000,icon:L.divIcon({className:'',iconSize:null,html:`<div class="seglbl">${sg.ia+1} → ${sg.ib+1}${sg.how?'　'+esc(sg.how):''}</div>`})}))}}
+/* segment for the selected stop: this stop → the next stop at a different place (the last stop: previous → this) */
+function segOf(i){if(i==null)return null;const d=DAYS[cur];const P=d.it.map((it,k)=>({it,k,ll:it.ll})).filter(x=>inMap(x.ll));const j=P.findIndex(x=>x.k===i);if(j<0)return null;
+ const same=(x,y)=>Math.abs(x.ll[0]-y.ll[0])<1e-4&&Math.abs(x.ll[1]-y.ll[1])<1e-4;
+ let a=P[j],b=P.slice(j+1).find(x=>!same(x,a));if(!b){b=a;a=[...P.slice(0,j)].reverse().find(x=>!same(x,b));if(!a)return null}
+ const g=b.it.g;return{a,b,ia:a.k,ib:b.k,how:g?`${MODE[g[0]]} ${g[1]}`:''}}
+function pads(){const{l,b,t,r}=freeArea();return{paddingTopLeft:[l+50,t+60],paddingBottomRight:[r+50,b+50]}}
+const okMap=()=>box.clientWidth>0&&box.clientHeight>0;
+const fitDay=()=>{draw();if(!okMap())return;const p=DAYS[cur].it.filter(i=>inMap(i.ll)).map(i=>i.ll);if(!p.length){fitAll();return}map.invalidateSize();if(p.length===1)flyPoint(p[0],15);else map.flyToBounds(p,{...pads(),maxZoom:16,duration:.6})};
+const fitAll=()=>{if(!okMap())return;map.invalidateSize();map.flyToBounds(allPts,{...pads(),duration:.6})};
+function flyPoint(ll,z){if(!okMap())return;const{l,b,t}=freeArea();const c=map.unproject(map.project(ll,z).add([-l/2,(b-t)/2]),z);map.flyTo(c,z,{duration:.5})}
+$('#fitAll').onclick=fitAll;$('#fitDay').onclick=fitDay;
+$('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();
+let rT=0;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>map.invalidateSize({pan:false}),150)});ro.observe(box);
+function shiftView(v){return v}
+function flyTo(){}
+function freeArea(){const W=box.clientWidth,H=box.clientHeight;let l=0,b=0,t=0,r=0;if(mapOn){t=58;const ml=$('#mlist');if(listOpen&&ml.offsetHeight){if(W<=600)b=ml.offsetHeight;else l=ml.offsetWidth+16}const sh=$('#sheet');if(sh.classList.contains('open')){if(W<=600)b=Math.max(b,sh.offsetHeight);else r=sh.offsetWidth+24}}return{l,b,t,r,W,H}}
+document.body.classList.add('nomap');
+const drawTabs=()=>{$('#tabs').innerHTML='<div class="tabscroll">'+TABS.map(([k,v])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${v}</button>`).join('')+'</div>'+`<button class="maptg" id="maptg" aria-pressed="${mapOn}"><i></i>地圖 ${mapOn?'ON':'OFF'}</button>`};
+
+
+/* ---------- panels ---------- */
+function segHTML(it,i){const g=it.g;if(!g)return '';const d=DAYS[cur];const prev=d.it.slice(0,i).reverse().find(x=>x.q);const o=g[3]||(prev&&prev.q);
+ const link=o&&it.q&&g[0]!=='fly'?`<a href="${gdir(o,it.q,g[0]==='walk'?'walking':'transit')}" target="_blank" rel="noopener">路線 ↗</a>`:'<span></span>';
+ return `<li class="seg"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[g[0]]||''}</svg></span><span class="sb"><b>${MODE[g[0]]||''}</b>　<span class="t">${esc(g[1])}</span><br>${esc(g[2])}</span>${link}</li>`}
+
+function renderPlan(){const d=DAYS[cur];
+ $('#panel').innerHTML=`<div class="days" role="tablist">${DAYS.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-day="${i}"><b>${esc(x.d)}</b><span>週${esc(x.w)}</span></button>`).join('')}</div>
+ <div class="dayhead"><div class="k">[ ${String(cur+1).padStart(2,"0")} / ${DAYS.length} ]　${esc(d.d)} 週${esc(d.w)} — ${esc(d.c)}</div><h2 class="cur">${esc(d.h)}</h2><p>${esc(d.s)}</p>${routeBtns(d)}</div>
+ ${d.flag?`<div class="flag">${d.flag}</div>`:''}
+ <ol class="tl">${d.it.map((it,i)=>`${segHTML(it,i)}<li class="it${it.k==='food'?' food':''}${sel===i?' on':''}" data-i="${i}" tabindex="0" style="animation-delay:${i*60}ms"><div class="tm">${esc(it.t)}${inMap(it.ll)?`<br><span class="no">${i+1}</span>`:''}</div><div><h3>${esc(it.n)}</h3><p>${esc(it.p)}</p><div class="tags"><span class="chip">${T[it.k]}</span>${it.ok?'<span class="chip ok">已訂</span>':''}${it.todo?`<span class="chip todo">${esc(it.todo)}</span>`:''}</div></div></li>`).join('')}</ol>
+ <div class="daynav"><button data-step="-1" ${cur===0?'disabled':''}>← 前一天</button><button data-step="1" ${cur===DAYS.length-1?'disabled':''}>後一天 →</button></div>`;
+ const on=$('.days [aria-selected=true]');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+function renderEat(){const lab=it=>{const h=parseInt(it.t);return h<11?'早餐':h<16?'午餐':h<21?'晚餐':'宵夜'};
+ $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 02 / TABLE — ONE GOOD MEAL A DAY ]</p><h2 class="cur">吃什麼</h2><p>每天一頓好好吃的，其他隨意。點一下跳到那天，看推薦餐點和備案。</p>${DAYS.map((d,di)=>{const f=d.it.map((it,i)=>[it,i]).filter(([it])=>it.k==='food'||(it.opts||[]).some(o=>/推薦(餐點|小吃)/.test(o[0])));if(!f.length)return '';
+  return `<div class="card"><h3><span>${esc(d.d)}（${esc(d.w)}）${esc(d.c)}</span></h3>${f.map(([it,i])=>{const o=(it.opts||[]).find(o=>/推薦/.test(o[0]));return `<div class="meal" data-jump="${di}|${i}" style="cursor:pointer"><span class="mk">${it.k==='food'?lab(it):'小吃'}</span><span>${esc(it.n)}<small>${esc(it.t)}・${o?esc(o[1].map(x=>x[0]).join('、')):esc(it.p)}</small></span></div>`}).join('')}</div>`}).join('')}
+ <div class="card"><h3><span>小提醒</span></h3><ul><li>12/25、12/31、1/1 很多餐廳休息或客滿，想吃的先訂位。</li><li>奧地利、南提洛的山屋和小攤有些只收現金。</li><li>義大利餐廳會收 coperto（座位費），不用另外給小費。</li></ul></div></div>`}
+function renderMove(){const legs=DAYS.flatMap((d,di)=>d.it.map((it,i)=>({di,i,d:d.d,...it})).filter(x=>['fly','train','bus','boat'].includes(x.k)));
+ $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 03 / TRANSIT ]</p><h2 class="cur">交通</h2><p>航班、火車、巴士、纜車。全程大眾運輸，● 是已經訂好的。</p>${legs.map(l=>`<div class="card" data-jump="${l.di}|${l.i}" style="cursor:pointer"><h3><span>${esc(l.n)}</span>${l.ok?'<span class="chip ok">已訂</span>':l.todo?`<span class="chip todo">${esc(l.todo)}</span>`:''}</h3><p class="sub"><span class="t">${esc(l.d)} ${esc(l.t)}</span>・${esc(l.p)}</p></div>`).join('')}</div>`}
+function renderStay(){
+ $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 04 / LODGING — 4 STAYS ]</p><h2 class="cur">住宿</h2><p>4 間都訂好了，換宿盡量少，多洛米蒂那段連住 4 晚。</p>${STAYS.map(s=>`<div class="card"><h3><span>${esc(s.n)}</span><span class="chip ok">已訂</span></h3><p class="sub">${esc(s.d)}</p><dl class="kv">${s.info.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="btns"><a class="pri" href="${gm(s.q)}" target="_blank" rel="noopener">在 Google Maps 看位置</a></div></div>`).join('')}
+ <div class="card"><h3><span>為什麼住 Bolzano</span></h3><ul><li>Renon、Kohlern 纜車走路就到，Seiser Alm 巴士也從這裡出發。</li><li>聖誕市集開到 1/6，跨年也在這裡。</li><li>布倫納線上的大站，1/1 往米蘭很方便。</li></ul></div></div>`}
+function renderMoney(){const total=MONEY.reduce((a,b)=>a+b[1],0);
+ $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 05 / BUDGET — NT$80,000 ]</p><h2 class="cur">預算</h2><p>已付的照實際金額，其他是暫估，匯率先用 1 € ≈ NT$${RATE} 算。Ferrari Tower 4 晚的房價還沒算進去。</p>
+ <div class="card"><h3><span>合計（暫估）</span><span class="t">約 NT$${total.toLocaleString()}</span></h3><div class="bar">${MONEY.map(m=>`<i style="width:${(m[1]/total*100).toFixed(2)}%;background:${m[2]}"></i>`).join('')}</div><div class="legend">${MONEY.map(m=>`<span style="--c:${m[2]}">${esc(m[0].split('（')[0])}</span>`).join('')}</div><p class="sub" style="margin-top:12px">預算 NT$80,000，扣掉之後還剩約 <span class="t">NT$${(80000-total).toLocaleString()}</span> 給 Ferrari Tower 和購物。</p></div>
+ <div class="card"><table class="money">${MONEY.map(m=>`<tr><td>${esc(m[0])}</td><td>NT$${m[1].toLocaleString()}</td></tr>`).join('')}<tr class="sum"><td>合計</td><td>NT$${total.toLocaleString()}</td></tr></table></div>
+ <div class="card"><h3><span>當地要付的</span></h3><table class="money"><tr><td>Mobilcard 3 天 / 7 天</td><td>€30 / €50</td></tr><tr><td>楚格峰來回</td><td>以官網為準</td></tr><tr><td>Seiser Alm 纜車</td><td>現場買</td></tr><tr><td>米蘭機場快線</td><td>現場或 app 買</td></tr></table></div></div>`}
+function renderTodo(){const done=store.get('eu-todo',{});
+ $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 06 / CHECKLIST ]</p><h2 class="cur">出發前待辦</h2><p>勾選會存在這台裝置的瀏覽器裡。</p><div class="todo">${TODO.map(([k,t,s])=>`<label class="${done[k]?'done':''}"><input type="checkbox" data-todo="${k}" ${done[k]?'checked':''}><span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span></label>`).join('')}</div></div>`}
+let clr=0;
+function renderPack(){const done=store.get('eu-pack',{});const all=PACK.flatMap(g=>g[1]);const n=all.filter(x=>done[x[0]]).length;
+ $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 07 / PACKING — ${n} / ${all.length} ]</p><h2 class="cur">行李清單</h2><p>每個人自己勾，勾選只存在這台裝置的瀏覽器裡。</p>
+ <div class="bar" aria-hidden="true"><i style="width:${(n/all.length*100).toFixed(1)}%;background:var(--ink)"></i></div>
+ ${PACK.map(([h,l])=>{const k=l.filter(x=>done[x[0]]).length;return `<div class="card" style="padding-bottom:0"><h3><span>${esc(h)}</span><span class="t" style="font-size:12px;color:var(--mute)">${k} / ${l.length}</span></h3><div class="todo">${l.map(([id,t,sub])=>`<label class="${done[id]?'done':''}"><input type="checkbox" data-pack="${id}" ${done[id]?'checked':''}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</span></label>`).join('')}</div></div>`}).join('')}
+ <div class="daynav" style="padding-left:0;padding-right:0"><span></span><button id="packClr">${clr?'再按一次確認清除':'清除全部勾選'}</button></div></div>`}
+function render(){drawTabs();{const o=$('#tabs [aria-selected=true]');if(o){const n=$('#tabs .tabscroll');const r=o.offsetLeft+o.offsetWidth+110-n.clientWidth;if(r>n.scrollLeft)n.scrollLeft=r;else if(o.offsetLeft<n.scrollLeft)n.scrollLeft=o.offsetLeft-20}}({plan:renderPlan,eat:renderEat,move:renderMove,stay:renderStay,money:renderMoney,todo:renderTodo,pack:renderPack})[tab]();draw()}
+
+function openItem(i){sel=i;const d=DAYS[cur],it=d.it[i];const prev=d.it.slice(0,i).reverse().find(x=>x.q);const sh=$('#sheet');
+ sh.innerHTML=`<button class="x" aria-label="關閉" id="shX">×</button>
+ <div class="meta"><span>${esc(d.d)}（${esc(d.w)}）${esc(it.t)}</span><span class="chip">${T[it.k]}</span>${it.ok?'<span class="chip ok">已訂</span>':''}${it.todo?`<span class="chip todo">${esc(it.todo)}</span>`:''}</div>
+ <h2 id="shT">${esc(it.n)}</h2><p class="desc">${esc(it.p)}</p>
+ ${it.info?`<dl class="kv">${it.info.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}
+ ${(it.opts||[]).map(([h,l])=>`<h4>${esc(h)}</h4>${l.map(([a,b])=>`<div class="opt">${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div>`).join('')}`).join('')}
+ ${it.tips?`<h4>小提醒</h4><ul>${it.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+ ${it.b?`<h4>備案</h4><div class="backup">${esc(it.b)}</div>`:''}
+ ${it.q?`<iframe class="gemb" loading="lazy" title="Google 地圖" src="https://maps.google.com/maps?q=${encodeURIComponent(it.q)}&z=16&output=embed"></iframe>`:''}
+ ${it.q?`<div class="btns"><a class="pri" href="${gm(it.q)}" target="_blank" rel="noopener">在 Google Maps 開啟</a>${prev&&prev.q!==it.q?`<a href="${gdir(prev.q,it.q)}" target="_blank" rel="noopener">從上一站怎麼去</a>`:''}</div>`:''}`;
+ sh.classList.add('open');$('#shX').onclick=closeSheet;
+ if(tab==='plan')renderPlan();
+ renderMapUI();draw();const sg=segOf(i);if(!okMap()){}else if(sg)requestAnimationFrame(()=>map.flyToBounds([sg.a.ll,sg.b.ll],{...pads(),maxZoom:16.5,duration:.6}));else if(inMap(it.ll))flyPoint(it.ll,Math.max(map.getZoom(),15.5))}
+function closeSheet(){$('#sheet').classList.remove('open');sel=null;if(tab==='plan')renderPlan();renderMapUI();draw()}
+function goDay(n){cur=n;sel=null;store.set('eu-day',cur);$('#sheet').classList.remove('open');tab='plan';render();fitDay();if(window.innerWidth<=860)window.scrollTo({top:0,behavior:'smooth'})}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();
+ if(e.key==='Enter'&&e.target.matches('.it'))openItem(+e.target.dataset.i);
+ if(tab==='plan'&&!e.target.closest('input')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=cur+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<DAYS.length)goDay(n)}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('#packClr')){if(clr){store.set('eu-pack',{});clr=0}else{clr=1}renderPack();return}
+ if(e.target.closest('#maptg')){mapOn=!mapOn;listOpen=true;sel=null;$('#sheet').classList.remove('open');if(mapOn&&tab!=='plan'){tab='plan';render()}applyMap();drawTabs();if(mapOn)requestAnimationFrame(()=>{map.invalidateSize();draw();requestAnimationFrame(fitDay)});else{renderPlan()}return}
+ const md=e.target.closest('[data-mday]');if(md){const n=+md.dataset.mday;if(n===cur&&listOpen){listOpen=false}else{cur=n;store.set('eu-day',cur);listOpen=true;sel=null;$('#sheet').classList.remove('open')}renderMapUI();requestAnimationFrame(fitDay);return}
+ if(e.target.closest('#mx')){listOpen=false;renderMapUI();return}
+ const mi=e.target.closest('[data-mi]');if(mi){openItem(+mi.dataset.mi);return}
+ const t=e.target.closest('[data-tab]');if(t){if(mapOn){mapOn=false;applyMap()}tab=t.dataset.tab;sel=null;$('#sheet').classList.remove('open');render();if(tab==='plan')fitDay();else fitAll();return}
+ const dy=e.target.closest('[data-day]');if(dy){goDay(+dy.dataset.day);return}
+ const st=e.target.closest('[data-step]');if(st){goDay(cur+(+st.dataset.step));return}
+ const j=e.target.closest('[data-jump]');if(j){const[a,b]=j.dataset.jump.split('|').map(Number);goDay(a);setTimeout(()=>openItem(b),50);return}
+ const it=e.target.closest('.it');if(it){openItem(+it.dataset.i)}});
+document.addEventListener('change',e=>{const pk=e.target.closest('[data-pack]');if(pk){const d=store.get('eu-pack',{});d[pk.dataset.pack]=pk.checked;store.set('eu-pack',d);clr=0;renderPack();return}
+ const c=e.target.closest('[data-todo]');if(!c)return;const d=store.get('eu-todo',{});d[c.dataset.todo]=c.checked;store.set('eu-todo',d);c.closest('label').classList.toggle('done',c.checked)});
+
+/* typewriter title */
+{const h=$('#ttl'),txt=h.dataset.text;const red=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){h.textContent=txt}else{let n=0;const tick=()=>{h.textContent=txt.slice(0,++n);if(n<txt.length)setTimeout(tick,140)};setTimeout(tick,300)}}
+render();
+
+}
+</script>
+</body>
+</html>
