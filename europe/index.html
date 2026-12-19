@@ -287,25 +287,30 @@ const DAYS=[
  {t:'17:00',k:'shop',n:'波札諾聖誕市集（Waltherplatz）',ll:[46.4985,11.3540],q:'Waltherplatz Bolzano',p:'義大利最老的聖誕市集，開到 1/6。',opts:[['推薦小吃',[['Bozner Zelten 果乾麵包','當地聖誕甜點'],['熱蘋果汁 / Glühwein','暖身'],['Speckknödel 培根丸子','攤位就有']]]]},
  {t:'19:00',k:'food',n:'Batzenhäusl 晚餐',ll:[46.5013,11.3544],q:'Batzenhäusl Bolzano',p:'波札諾很老的小酒館，南提洛家常菜。',opts:[['推薦餐點',[['Knödel 丸子拼盤','菠菜、起司、培根'],['Lagrein 紅酒','在地品種']]]],b:'客滿：Obstplatz 旁邊的 Hopfen & Co.'}
 ]},
-{d:'12/29',w:'二',c:'波札諾・Renon 高原',h:'坐纜車上高原看多洛米蒂',s:'不用早起。纜車上 Renon 高原，搭小火車慢慢晃，從北邊看整排多洛米蒂。',it:[
- {t:'09:30',k:'train',n:'Renon 纜車 → Oberbozen',ll:[46.4989,11.3624],q:'Funivia del Renon Bolzano',p:'離住的地方很近，纜車大約 12 分鐘上到 Oberbozen。Mobilcard 可以搭。',info:[['單程','€8（有 Mobilcard 免費）']]},
- {t:'10:15',k:'train',n:'Renon 小火車 → Klobenstein',ll:[46.5300,11.3780],q:'Soprabolzano Oberbozen Rittnerbahn',p:'百年窄軌小火車，沿路一直看到多洛米蒂。'},
- {t:'11:00',k:'hike',n:'Earth Pyramids 土金字塔 + 觀景步道',ll:[46.5530,11.4540],q:'Earth Pyramids Ritten Lengmoos',p:'Klobenstein 附近的平緩步道，可以看到 Schlern、Rosengarten 一整排山。今天的安靜觀景點。',tips:['步道有一段下坡，膝蓋不舒服就在 Lengmoos 觀景台看就好','雪地路滑，鞋子防水夠，走慢一點'],b:'積雪太深：在 Oberbozen 車站附近的平路散步、找間咖啡廳看山。'},
- {t:'13:00',k:'food',n:'高原上吃午餐',ll:[46.5470,11.4610],q:'Collalbo Klobenstein restaurant',p:'Klobenstein 鎮上找間小餐館或咖啡廳。',opts:[['推薦餐點',[['Kaiserschmarrn','南提洛版'],['大麥湯 Gerstsuppe','暖胃']]]]},
- {t:'15:30',k:'shop',n:'Obstplatz 水果市場',ll:[46.5003,11.3519],q:'Piazza delle Erbe Bolzano',p:'回市區逛老市場和拱廊街 Laubengasse。',opts:[['必買',[['Speck 煙燻火腿','真空包裝才好帶回台灣前請確認規定'],['Schüttelbrot 脆麵包','輕又耐放'],['南提洛葡萄酒','Gewürztraminer、Lagrein']]]]}
+{d:'12/29',w:'二',c:'Seceda',h:'Seceda・一定要去',s:'坐公車上 Val Gardena，纜車上 Seceda，近看 Geisler 鋸齒山壁。這趟最想看的一天。',flag:'一定要去：12/29 天氣不好看不到山，就跟 12/30 對調；兩天都不行，12/31 改去 Seceda。早上先看 seceda.it 的山頂攝影機再出發。',it:[
+ {t:'07:40',k:'bus',n:'350 號公車 → Ortisei',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'Bolzano 出發，大約 1 小時到 Ortisei（St. Ulrich）。Mobilcard 可以搭。',tips:['前一晚在 südtirolmobil 查好班次','早一點上山，雲比較少、人也比較少']},
+ {t:'08:50',k:'train',n:'Seceda 纜車：Ortisei → Furnes → Seceda',ll:[46.5763,11.6763],q:'Seceda cable car Ortisei valley station',todo:'現場買票',p:'兩段纜車上到約 2,450 公尺。冬天是滑雪區，非滑雪的人也可以搭。',info:[['營運','冬季 12/4–4/4，大約 08:30–16:30（以 seceda.it 為準）'],['票','來回票現場買或官網買，不含在 Mobilcard']],tips:['上下山都坐纜車，不要走下山，對膝蓋比較好']},
+ {t:'09:30',k:'hike',n:'Seceda 山頂觀景點',ll:[46.5995,11.7250],q:'Seceda',p:'從纜車站走一小段到觀景點，正面看 Fermeda 和 Geisler／Odle 鋸齒山群，是多洛米蒂最有名的那個畫面。',tips:['冬天山脊可能結冰，只走壓好的路，不靠近崖邊','滑雪道不要走，沿著步行指標','風很大，hardshell、毛帽、手套都戴上'],opts:[['在山上可以做',[['山頂觀景點','鋸齒山壁正面'],['纜車站旁的山屋','曬太陽、喝熱巧克力']]]],b:'山頂雲太多：在山屋等一下，雲常常會散；還是看不到就下山，改天補。'},
+ {t:'12:00',k:'food',n:'山屋午餐',ll:[46.5980,11.7215],q:'Rifugio Seceda',p:'在纜車站附近的山屋吃，看著山吃飯。今天的一頓好餐。',opts:[['推薦餐點',[['Kaiserschmarrn 皇帝煎餅','山屋招牌'],['Speckknödel 培根丸子湯','暖胃'],['熱巧克力 / 熱蘋果酒','']]]]},
+ {t:'14:00',k:'walk',n:'Ortisei 小鎮散步',ll:[46.5755,11.6712],q:'Ortisei',p:'纜車下山，逛 Ortisei 的步行街和木雕店，再坐 350 號回 Bolzano。',opts:[['必買',[['Val Gardena 木雕','小鎮名產']]]]},
+ {t:'16:30',k:'bus',n:'350 號公車回 Bolzano',ll:[46.5755,11.6712],q:'Ortisei bus station',p:'大約 1 小時，回去晚上簡單吃。'}
 ]},
-{d:'12/30',w:'三',c:'Seiser Alm',h:'歐洲最大高山草原的雪景',s:'搭巴士和纜車上 Seiser Alm，在平坦的雪地步道上看 Langkofel 和 Schlern。',it:[
- {t:'08:30',k:'bus',n:'巴士 → Seis am Schlern',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'從波札諾坐巴士大約 45 分鐘到 Seis（Mobilcard 可搭）。',tips:['前一天在 südtirolmobil 查好班次']},
- {t:'09:30',k:'train',n:'Seiser Alm 纜車 → Compatsch',ll:[46.5418,11.5658],q:'Seiser Alm Bahn Talstation Seis',p:'纜車不包含在 Mobilcard，要另外買票。'},
- {t:'10:00',k:'hike',n:'Seiser Alm 冬季健行步道',ll:[46.5550,11.6219],q:'Compatsch Alpe di Siusi',p:'整片高原很平，步道有壓雪整理，不用冰爪。這趟最想要的雪地健行就在這裡。',tips:['選平路來回，不走陡坡；可以帶護膝','太陽很大，戴墨鏡、擦防曬'],opts:[['推薦路線',[['Compatsch 周邊平緩環線','走多少算多少'],['往山屋方向來回','路況以當地告示為準']]]],b:'天氣差：改去 Brixen 逛老城和大教堂，有空再去 Acquarena 泡水。'},
- {t:'12:30',k:'food',n:'山屋午餐',ll:[46.5560,11.6280],q:'Rifugio Alpe di Siusi Compatsch',p:'看著山吃飯，今天的一頓好餐。',opts:[['推薦餐點',[['Kaiserschmarrn + 越橘果醬','山屋招牌'],['Speckknödel 湯','暖身'],['熱巧克力','']]]]},
- {t:'15:00',k:'bus',n:'纜車下山、巴士回波札諾',ll:[46.5418,11.5658],q:'Seis am Schlern',p:'17:00 前回到市區，晚上自己煮或簡單吃。'}
+{d:'12/30',w:'三',c:'Seiser Alm',h:'Seiser Alm 高原雪景',s:'途中停 Kastelruth，再上歐洲最大的高山草原，從另一個角度看 Langkofel 和 Schlern。',it:[
+ {t:'08:30',k:'bus',n:'巴士 → Kastelruth',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'從 Bolzano 搭巴士到 Kastelruth，Mobilcard 可以搭。'},
+ {t:'09:30',k:'walk',n:'Kastelruth 小鎮',ll:[46.5677,11.5597],q:'Kastelruth',p:'鐘樓和彩色老屋的小鎮，走一圈就好，再轉車到 Seis 纜車站。'},
+ {t:'10:30',k:'train',n:'Seiser Alm 纜車 → Compatsch',ll:[46.5418,11.5658],q:'Seiser Alm Bahn Talstation Seis',p:'纜車不包含在 Mobilcard，要另外買票。'},
+ {t:'11:00',k:'hike',n:'Seiser Alm 冬季步道',ll:[46.5550,11.6219],q:'Compatsch Alpe di Siusi',p:'整片高原很平，步道有壓雪整理，不用冰爪。從高原看 Langkofel、Schlern。',tips:['選平路來回，不走陡坡；可以帶護膝','太陽很大，戴墨鏡、擦防曬'],b:'天氣差：跟 12/29 的 Seceda 對調，或改去 Merano 市區走走。'},
+ {t:'12:30',k:'food',n:'山屋午餐',ll:[46.5560,11.6280],q:'Rifugio Alpe di Siusi Compatsch',p:'看著山吃飯，今天的一頓好餐。',opts:[['推薦餐點',[['Kaiserschmarrn + 越橘果醬','山屋招牌'],['Speckknödel 湯','暖身']]]]},
+ {t:'15:00',k:'bus',n:'纜車下山、巴士回 Bolzano',ll:[46.5418,11.5658],q:'Seis am Schlern',p:'17:00 前回到市區。'}
 ]},
-{d:'12/31',w:'四',c:'波札諾',h:'慢慢過、跨年',s:'睡飽，看冰人奧茲，傍晚坐 Kohlern 纜車看城市，晚上隨興跨年。',it:[
- {t:'10:30',k:'sight',n:'南提洛考古博物館（冰人奧茲）',ll:[46.5000,11.3487],q:'South Tyrol Museum of Archaeology Bolzano',p:'5,000 年前的冰人木乃伊，下雨天也適合。',tips:['12/31 開放時間可能比較短，前一天看官網']},
- {t:'14:30',k:'train',n:'Kohlern 纜車',ll:[46.4830,11.3650],q:'Funivia del Colle Bolzano',p:'世界最早的客運纜車之一，從上面往下看波札諾和整個山谷（Mobilcard 可搭）。另一個角度的安靜觀景點。',b:'不想出門：在 Ferrari Tower 陽台看山也很好。'},
- {t:'18:30',k:'food',n:'跨年晚餐',ll:[46.5006,11.3524],q:'Hopfen & Co Bolzano',p:'Hopfen & Co. 自釀啤酒館，或聖誕市集攤位吃。',opts:[['推薦餐點',[['自釀啤酒 + 烤豬肋','Hopfen & Co.'],['Gulasch 燉牛肉','配麵包']]]],tips:['跨年夜餐廳很搶手，最好先訂']},
- {t:'22:00',k:'note',n:'跨年：小酒吧或 Waltherplatz',ll:[46.4985,11.3540],q:'Waltherplatz Bolzano',p:'隨興決定：找間小酒吧自己放空，或去 Waltherplatz 看熱鬧倒數。',opts:[['兩種過法',[['安靜','舊城小酒吧一杯 Lagrein'],['熱鬧','聖誕市集的跨年活動']]]]}
+{d:'12/31',w:'四',c:'Rasciesa・跨年',h:'從對面看 Seceda，晚上跨年',s:'上 Rasciesa，從 Seceda 對面正面看鋸齒山群，晚上回 Bolzano 小酒吧跨年。',flag:'如果 12/29、12/30 都沒看到 Seceda，今天就改去 Seceda。上山會錯過下午的 BOclassic 跨年路跑。',it:[
+ {t:'08:30',k:'bus',n:'350 號公車 → Ortisei',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'大約 1 小時到 Ortisei。'},
+ {t:'09:45',k:'train',n:'Rasciesa 登山纜車',ll:[46.5790,11.6640],q:'Funicolare Resciesa Ortisei',p:'坐登山纜車上高原。',info:[['營運','12/20–1/16 每天 09:00–16:00'],['來回','€34']]},
+ {t:'10:15',k:'hike',n:'Rasciesa 高原・Holy Cross 小教堂',ll:[46.5990,11.6500],q:'Rasciesa Ortisei',p:'人少很多的高原，平緩雪地步道走到小教堂，正面看 Seceda 那排鋸齒山，還看得到 Sella、Langkofel。',tips:['16:00 纜車收班，15:30 前往回走'],b:'天氣差：改在 Bolzano 慢慢過，去冰人奧茲博物館。'},
+ {t:'12:30',k:'food',n:'山屋午餐',ll:[46.5975,11.6560],q:'Rifugio Brogles Rasciesa',p:'在高原上的山屋曬太陽吃飯。'},
+ {t:'15:30',k:'bus',n:'下山、350 號回 Bolzano',ll:[46.5790,11.6640],q:'Ortisei',p:'大約 17:00 回到 Bolzano，回住處休息一下。'},
+ {t:'19:00',k:'food',n:'跨年晚餐',ll:[46.5006,11.3524],q:'Hopfen & Co Bolzano',p:'跨年夜餐廳很搶手，先訂位。',opts:[['推薦餐點',[['自釀啤酒 + 烤豬肋','Hopfen & Co.'],['Gulasch 燉牛肉','配麵包']]]]},
+ {t:'23:30',k:'note',n:'Lauben／Obstplatz 小酒吧跨年',ll:[46.4995,11.3535],q:'Laubengasse Bolzano',p:'找間小酒吧倒數，之後走大馬路回住處，大約 15 分鐘。',opts:[['兩種過法',[['安靜','舊城小酒吧一杯 Lagrein'],['熱鬧','Waltherplatz 看倒數']]]]}
 ]},
 {d:'1/1',w:'五',c:'波札諾 → 米蘭',h:'新年，南下米蘭',s:'坐火車經維洛那到米蘭，晚上看大教堂。',flag:'新年當天很多店和超市沒開，早餐和水前一天先買好。',it:[
  {t:'10:00',k:'train',n:'Bolzano → Brixen 區間車',ll:[46.4967,11.3580],q:'Bolzano railway station',p:'大約 30 分鐘。或者先確認 RJ 81 有沒有停 Bolzano，有的話直接在 Bolzano 上車。',tips:['不在票面起站上車前，先查 ÖBB 規定'],b:'區間車有誤點的話，直接在 Bolzano 搭下一班往 Verona 的車。'},
@@ -333,15 +338,16 @@ const DAYS=[
  {t:'14:00',k:'note',n:'機捷回家',ll:[25.0777,121.2328],q:'Taoyuan International Airport Terminal 2',p:'A13 搭機捷回家。'}
 ]}
 ];
+
 const G=[
  [['metro','約 40 分','搭機捷到 A13 機場第二航廈','Taipei Main Station'],['fly','2 小時 05 分','桃園 → 浦東'],['walk','轉機 7 小時 40 分','行李直掛，跟著「國際轉機」指標走'],['fly','約 12 小時','浦東 → 法蘭克福，夜班機']],
  [null,['walk','30–40 分','從 T3 搭 SkyLine 到 T1，再走到長途火車站，第一次走要多留時間'],['train','約 5 小時','ICE 坐到慕尼黑，換 RB6 到 Garmisch'],['walk','5 分','出車站走到公寓'],['walk','15 分','往東走到 Partenkirchen 老街'],['walk','15 分','走回車站旁邊的楚格峰售票處'],['walk','15 分','往東走回 Ludwigstraße']],
  [['walk','5 分','公寓走到車站旁邊的楚格峰站','Garmisch-Partenkirchen Bahnhof'],['cable','約 75 分','齒軌列車到 Zugspitzplatt，再換冰河纜車上山頂'],['cable','10 分','Seilbahn Zugspitze 一路降到 Eibsee，風景最好的一段'],['train','約 40 分','Eibsee 搭齒軌列車回 Garmisch，回公寓拿行李'],['train','3.5–4 小時','在慕尼黑換車；Bayern-Ticket 可以坐到 Salzburg Hbf'],['walk','10 分','出車站往南走到 YoHo'],['walk','20 分','過 Salzach 河往 Mülln 走，晚上路燈很亮'],['walk','15 分','沿著河岸走到 Makartsteg']],
  [['walk','10 分','YoHo 走到 Salzburg Hbf 巴士站','YoHo International Youth Hostel Salzburg'],['bus','約 90 分','150 號巴士，坐右邊看 Fuschlsee、Wolfgangsee'],['train','20–30 分','Bad Ischl 換火車，車票可以沿用'],['boat','10 分','渡輪會配合火車時間開，船上就看得到小鎮全景'],['walk','3 分','下船就是舊城'],['bus','約 2.5 小時','渡輪 → 火車 → 150 號巴士回薩爾斯堡'],['bus','15 分','Hbf 搭市區巴士到舊城，再坐城堡纜車 1 分鐘上山'],['cable','5 分','城堡纜車下山，走到大教堂廣場'],['walk','5 分','穿過舊城小巷到 Griesgasse']],
  [['walk','10 分','YoHo 走到 Salzburg Hbf','YoHo International Youth Hostel Salzburg'],['train','1 小時 47 分','RJX 660，08:56 → 10:43，33 車 45 號'],['train','1 小時 27 分','Innsbruck 換車有 45 分鐘；RJ 83 11:28 → 12:55'],['train','30 分 + 步行 12 分','Brixen 換區間車到 Bolzano，出站往東南走到 Ferrari Tower'],['walk','15 分','往北走進舊城到 Waltherplatz'],['walk','5 分','穿過拱廊街到 Batzenhäusl']],
- [['walk','8 分','Ferrari Tower 走到 Renon 纜車站','Ferrari Tower Bolzano Via del Macello 28'],['cable','12 分','纜車上 Oberbozen，坐窗邊看山谷'],['train','18 分 + 步行 30 分','小火車到 Klobenstein，沿著平緩步道走到 Lengmoos 觀景點'],['walk','30 分','走回 Klobenstein 鎮上'],['cable','約 40 分','小火車 + 纜車回市區，走到 Obstplatz']],
- [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['bus','45–50 分','往 Seis am Schlern 的巴士，Mobilcard 可以搭'],['cable','15 分','Seiser Alm 纜車上 Compatsch，要另外買票'],['walk','依體力','平坦的壓雪步道，隨時可以折返'],['bus','約 70 分','走回纜車站 → 下山 → 巴士回 Bolzano']],
- [['walk','15 分','Ferrari Tower 走到博物館','Ferrari Tower Bolzano Via del Macello 28'],['bus','15 分','搭市區巴士到 Kohlern 纜車站（Ponte Campiglio）'],['bus','20 分','纜車下山，巴士回舊城'],['walk','3 分','走到 Waltherplatz']],
+ [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['walk','約 1 小時 + 步行 5 分','350 號公車到 Ortisei，走到 Seceda 纜車站'],['cable','約 20 分','兩段纜車：Ortisei → Furnes → Seceda'],['walk','5–10 分','往山屋走回來'],['cable','約 20 分','纜車下山回 Ortisei'],['walk','5 分','走回公車站']],
+ [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['bus','約 50 分','往 Kastelruth 的巴士，Mobilcard 可以搭'],['bus','約 15 分','Kastelruth 轉車到 Seis 纜車站'],['cable','15 分','Seiser Alm 纜車上 Compatsch，要另外買票'],['walk','依體力','平坦的壓雪步道，隨時可以折返'],['bus','約 70 分','走回纜車站 → 下山 → 巴士回 Bolzano']],
+ [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['walk','約 1 小時 + 步行 10 分','350 號公車到 Ortisei，走到 Rasciesa 纜車站'],['cable','約 10 分','登山纜車上高原'],['walk','依體力','平緩雪地步道'],['cable','約 1 小時 20 分','纜車下山 + 350 號回 Bolzano'],['walk','15 分','回住處休息後走進舊城'],['walk','3 分','走到拱廊街']],
  [['walk','12 分','帶行李從 Ferrari Tower 走到 Bolzano 車站','Ferrari Tower Bolzano Via del Macello 28'],['train','30 分','區間車到 Brixen（要不要坐這段，看 RJ 81 有沒有停 Bolzano）'],['train','2 小時','RJ 81 10:56 → 12:56，29 車 73 號'],['train','1 小時 14 分 + 步行 5 分','Frecciarossa 9732，到 Centrale 走到旅館'],['metro','10 分','M3 黃線 Centrale → Duomo'],['walk','10 分','往迴廊另一側找餐廳']],
  [['metro','10 分','M3 黃線 Centrale → Duomo','Ostello Bello Milano Centrale'],['walk','2 分','大教堂旁邊就是'],['metro','15 分','M1 紅線 Duomo → Conciliazione，再走 5 分鐘'],['metro','15 分','M1 到 Cadorna 換 M2 → Lanza，或直接走 20 分鐘'],['metro','15 分','M2 綠線 Lanza → Porta Genova'],['metro','20 分','M2 綠線 Porta Genova → Centrale']],
  [['walk','5 分','旅館走到中央車站','Ostello Bello Milano Centrale'],['train','約 50 分','Malpensa Express 直達 T1']],
@@ -350,6 +356,7 @@ const G=[
 DAYS.forEach((d,di)=>d.it.forEach((it,i)=>it.g=(G[di]||[])[i]||null));
 const ICON={walk:'<circle cx="9" cy="3" r="1.5"/><path d="M8 7l-2 5 2 1 1 4M8 7l3 2 2 3M6 12l-1 5"/>',train:'<rect x="4" y="2" width="10" height="11" rx="2"/><path d="M4 9h10M6 16l-1 2M12 16l1 2"/><circle cx="7" cy="11" r=".5"/><circle cx="11" cy="11" r=".5"/>',bus:'<rect x="3" y="2" width="12" height="12" rx="2"/><path d="M3 8h12M6 14v2M12 14v2"/>',cable:'<path d="M1 3l16 4"/><path d="M9 5v3"/><rect x="5" y="8" width="8" height="7" rx="1.5"/>',boat:'<path d="M2 12h14l-2 4H4z"/><path d="M9 3v9M9 4l4 5H9"/>',metro:'<rect x="4" y="2" width="10" height="12" rx="3"/><path d="M4 9h10M6 14l-2 3M12 14l2 3"/>',fly:'<path d="M2 10l14-6-4 12-3-5z"/>'};
 const MODE={walk:'步行',train:'火車',bus:'巴士',cable:'纜車',boat:'渡輪',metro:'捷運',fly:'飛行'};
+
 const TODO=[
  ['ferrari','告知 Ferrari Tower 抵達時間、確認取消期限','Booking.com 訊息'],
  ['zug','12/25 買楚格峰的票','zugspitze.de，先看天氣'],
@@ -357,6 +364,7 @@ const TODO=[
  ['hall','查好 12/27 早上 150 號巴士和回程班次','週日班次少；Scotty / ÖBB'],
  ['rj','確認 RJ 83、RJ 81 有沒有停 Bolzano','決定怎麼往返 Brixen'],
  ['mobil','買 Mobilcard（3 天或 7 天）','Brixen 或 Bolzano 車站'],
+ ['seceda','12/29 Seceda：前一晚看天氣、查 350 號公車','一定要去，天氣不好就跟 12/30 對調'],
  ['cena','訂最後的晚餐','訂不到就改去 Brera 美術館'],
  ['duomo','訂米蘭大教堂屋頂','官網'],
  ['nye','訂 12/31 跨年晚餐（看想不想）',''],
