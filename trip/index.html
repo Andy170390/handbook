@@ -261,13 +261,14 @@ const DAYS=[
  {t:'14:00',k:'walk',n:'Ortisei 小鎮散步',ll:[46.5755,11.6712],q:'Ortisei',p:'纜車下山，逛 Ortisei 的步行街和木雕店，再坐 350 號回 Bolzano。',opts:[['必買',[['Val Gardena 木雕','小鎮名產']]]]},
  {t:'16:30',k:'bus',n:'350 號公車回 Bolzano',ll:[46.5755,11.6712],q:'Ortisei bus station',p:'大約 1 小時，回去晚上簡單吃。'}
 ]},
-{d:'12/30',w:'三',c:'Seiser Alm',h:'Seiser Alm 高原雪景',s:'途中停 Kastelruth，再上歐洲最大的高山草原，從另一個角度看 Langkofel 和 Schlern。',it:[
- {t:'08:30',k:'bus',n:'巴士 → Kastelruth',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'從 Bolzano 搭巴士到 Kastelruth，Mobilcard 可以搭。'},
+{d:'12/30',w:'三',c:'Seiser Alm',h:'Seiser Alm・Steger-Weg',s:'先逛 Kastelruth，再上高原走最熱門的冬季步道 Hans-und-Paula-Steger-Weg，近看 Langkofel。',flag:'16:30 左右天黑，14:00 前一定要從 Saltria 往回走。前一晚看預報；要是跟 Seceda 對調，這天的安排整組搬到 12/29。',it:[
+ {t:'08:30',k:'bus',n:'巴士 → Kastelruth',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'從 Bolzano 搭巴士到 Kastelruth，Mobilcard 可以搭。',tips:['前一晚在 südtirolmobil 查好班次']},
  {t:'09:30',k:'walk',n:'Kastelruth 小鎮',ll:[46.5677,11.5597],q:'Kastelruth',p:'鐘樓和彩色老屋的小鎮，走一圈就好，再轉車到 Seis 纜車站。'},
- {t:'10:30',k:'train',n:'Seiser Alm 纜車 → Compatsch',ll:[46.5418,11.5658],q:'Seiser Alm Bahn Talstation Seis',p:'纜車不包含在 Mobilcard，要另外買票。'},
- {t:'11:00',k:'hike',n:'Seiser Alm 冬季步道',ll:[46.5550,11.6219],q:'Compatsch Alpe di Siusi',p:'整片高原很平，步道有壓雪整理，不用冰爪。從高原看 Langkofel、Schlern。',tips:['選平路來回，不走陡坡；可以帶護膝','太陽很大，戴墨鏡、擦防曬'],b:'天氣差：跟 12/29 的 Seceda 對調，或改去 Merano 市區走走。'},
- {t:'12:30',k:'food',n:'山屋午餐',ll:[46.5560,11.6280],q:'Rifugio Alpe di Siusi Compatsch',p:'看著山吃飯，今天的一頓好餐。',opts:[['推薦餐點',[['Kaiserschmarrn + 越橘果醬','山屋招牌'],['Speckknödel 湯','暖身']]]]},
- {t:'15:00',k:'bus',n:'纜車下山、巴士回 Bolzano',ll:[46.5418,11.5658],q:'Seis am Schlern',p:'17:00 前回到市區。'}
+ {t:'10:30',k:'train',n:'Seiser Alm 纜車 → Compatsch',ll:[46.5418,11.5658],q:'Seiser Alm Bahn Talstation Seis',todo:'現場買票',p:'纜車不包含在 Mobilcard，要另外買票。',info:[['營運','冬季每天 08:00–18:00（以官網為準）']]},
+ {t:'11:00',k:'hike',n:'Steger-Weg 去程：Compatsch → Saltria',ll:[46.5410,11.6180],q:'Compatsch Alpe di Siusi',p:'從 Franziskus 教堂後面出發，跟著 30 號路標走。經過草原和森林，小山丘上可以看 Langkofel 山群。',info:[['步道','Hans-und-Paula-Steger-Weg，30 號'],['距離','來回約 10.4 公里'],['時間','來回約 2.5–3 小時，不含休息'],['爬升','約 300–340 公尺'],['難度','中等']],tips:['有上坡也有下坡，照自己的速度走','雪地反光強，戴墨鏡、擦防曬','出發前在 seiseralm.it 確認步道有開'],opts:[['拍照點',[['森林後的小山丘','Langkofel 山群'],['草原上的小木屋','當前景，後面是山']]]],b:'想輕鬆一點：走到 Steger-Dellai 飯店附近就折返。天氣差：跟 12/29 對調，或改去 Merano。'},
+ {t:'12:30',k:'food',n:'Saltria 午餐',ll:[46.5430,11.6600],q:'Saltria Alpe di Siusi restaurant',p:'步道終點的小聚落，找一間餐廳或山屋坐下來，看著山吃飯。今天的一頓好餐。',tips:['先查好哪間當天有開','帶一點現金'],opts:[['推薦餐點',[['Kaiserschmarrn + 越橘果醬','山區經典甜點'],['Speckknödel 湯','暖身']]]],b:'店沒開或客滿：背包先放麵包和熱水，回 Compatsch 再吃。'},
+ {t:'13:45',k:'hike',n:'Steger-Weg 回程：Saltria → Compatsch',ll:[46.5410,11.6180],q:'Compatsch Alpe di Siusi',p:'原路走回 Compatsch，大約 15:15 到。回程是上坡比較多，留點體力。',b:'不想走回去：在 Saltria 問有沒有回 Compatsch 的巴士，先查好時刻表。'},
+ {t:'15:30',k:'bus',n:'纜車下山、巴士回 Bolzano',ll:[46.5418,11.5658],q:'Seiser Alm Bahn Talstation Seis',p:'大約 17:00 回到市區。'}
 ]},
 {d:'12/31',w:'四',c:'Rasciesa・跨年',h:'從對面看 Seceda，晚上跨年',s:'上 Rasciesa，從 Seceda 對面正面看鋸齒山群，晚上回 Bolzano 小酒吧跨年。',flag:'如果 12/29、12/30 都沒看到 Seceda，今天就改去 Seceda。上山會錯過下午的 BOclassic 跨年路跑。',it:[
  {t:'08:30',k:'bus',n:'350 號公車 → Ortisei',ll:[46.4967,11.3580],q:'Bolzano bus station',p:'大約 1 小時到 Ortisei。'},
@@ -312,7 +313,7 @@ const G=[
  [['walk','10 分','YoHo 走到 Salzburg Hbf 巴士站','YoHo International Youth Hostel Salzburg'],['bus','約 90 分','150 號巴士，坐右邊看 Fuschlsee、Wolfgangsee'],['train','20–30 分','Bad Ischl 換火車，車票可以沿用'],['boat','10 分','渡輪會配合火車時間開，船上就看得到小鎮全景'],['walk','3 分','下船就是舊城'],['bus','約 2.5 小時','渡輪 → 火車 → 150 號巴士回薩爾斯堡'],['bus','15 分','Hbf 搭市區巴士到舊城，再坐城堡纜車 1 分鐘上山'],['cable','5 分','城堡纜車下山，走到大教堂廣場'],['walk','5 分','穿過舊城小巷到 Griesgasse']],
  [['walk','10 分','YoHo 走到 Salzburg Hbf','YoHo International Youth Hostel Salzburg'],['train','1 小時 47 分','RJX 660，08:56 → 10:43，33 車 45 號'],['train','1 小時 27 分','Innsbruck 換車有 45 分鐘；RJ 83 11:28 → 12:55'],['train','30 分 + 步行 12 分','Brixen 換區間車到 Bolzano，出站往東南走到 Ferrari Tower'],['walk','15 分','往北走進舊城到 Waltherplatz'],['walk','5 分','穿過拱廊街到 Batzenhäusl']],
  [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['walk','約 1 小時 + 步行 5 分','350 號公車到 Ortisei，走到 Seceda 纜車站'],['cable','約 20 分','兩段纜車：Ortisei → Furnes → Seceda'],['walk','5–10 分','往山屋走回來'],['cable','約 20 分','纜車下山回 Ortisei'],['walk','5 分','走回公車站']],
- [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['bus','約 50 分','往 Kastelruth 的巴士，Mobilcard 可以搭'],['bus','約 15 分','Kastelruth 轉車到 Seis 纜車站'],['cable','15 分','Seiser Alm 纜車上 Compatsch，要另外買票'],['walk','依體力','平坦的壓雪步道，隨時可以折返'],['bus','約 70 分','走回纜車站 → 下山 → 巴士回 Bolzano']],
+ [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['bus','約 50 分','往 Kastelruth 的巴士，Mobilcard 可以搭'],['bus','約 15 分','Kastelruth 轉車到 Seis 纜車站'],['cable','約 15 分','Seiser Alm 纜車上 Compatsch，要另外買票'],['walk','約 1.5 小時','跟著 30 號路標走到 Saltria'],['walk','約 1.5 小時','原路走回 Compatsch'],['cable','約 15 分','纜車下山到 Seis，再轉巴士']],
  [['walk','10 分','Ferrari Tower 走到巴士總站','Ferrari Tower Bolzano Via del Macello 28'],['walk','約 1 小時 + 步行 10 分','350 號公車到 Ortisei，走到 Rasciesa 纜車站'],['cable','約 10 分','登山纜車上高原'],['walk','依體力','平緩雪地步道'],['cable','約 1 小時 20 分','纜車下山 + 350 號回 Bolzano'],['walk','15 分','回住處休息後走進舊城'],['walk','3 分','走到拱廊街']],
  [['walk','12 分','帶行李從 Ferrari Tower 走到 Bolzano 車站','Ferrari Tower Bolzano Via del Macello 28'],['train','30 分','區間車到 Brixen（要不要坐這段，看 RJ 81 有沒有停 Bolzano）'],['train','2 小時','RJ 81 10:56 → 12:56，29 車 73 號'],['train','1 小時 14 分 + 步行 5 分','Frecciarossa 9732，到 Centrale 走到旅館'],['metro','10 分','M3 黃線 Centrale → Duomo'],['walk','10 分','往迴廊另一側找餐廳']],
  [['metro','10 分','M3 黃線 Centrale → Duomo','Ostello Bello Milano Centrale'],['walk','2 分','大教堂旁邊就是'],['metro','15 分','M1 紅線 Duomo → Conciliazione，再走 5 分鐘'],['metro','15 分','M1 到 Cadorna 換 M2 → Lanza，或直接走 20 分鐘'],['metro','15 分','M2 綠線 Lanza → Porta Genova'],['metro','20 分','M2 綠線 Porta Genova → Centrale']],
