@@ -282,7 +282,7 @@ const DAYS=[
 {d:'12/28',w:'一',c:'薩爾斯堡 → 波札諾',h:'穿越阿爾卑斯，進義大利',s:'一路坐火車翻過布倫納山口，下午入住波札諾。',it:[
  {t:'08:56',k:'train',n:'RJX 660 → Innsbruck',ll:[47.8128,13.0456],q:'Salzburg Hauptbahnhof',ok:1,p:'10:43 抵達 Innsbruck。',info:[['座位','33 車 45 號，靠窗，安靜車廂'],['車票','NT$1,297（整段，ÖBB）']]},
  {t:'11:28',k:'train',n:'RJ 83 → Bressanone/Brixen',ll:[47.2633,11.4008],q:'Innsbruck Hauptbahnhof',ok:1,p:'12:55 抵達 Brixen。這班開往 Bologna，應該也會停 Bolzano。',info:[['座位','29 車 63 號，靠窗']],tips:['票只買到 Brixen：在 Brixen 下車換區間車，或補 Brixen → Bolzano 這段','過了布倫納山口坐右邊，看山谷']},
- {t:'13:00',k:'train',n:'Brixen → Bolzano 區間車',ll:[46.7110,11.6528],q:'Bressanone station',p:'大約 30 分鐘。在 Brixen 車站可以買 Mobilcard。',info:[['Mobilcard','3 天 €30 / 7 天 €50，南提洛邦大眾運輸無限搭（含 Renon 纜車）']],tips:['3 天卡用 12/29–12/31，12/28 和 1/1 買單程；或一張 7 天卡全包'],b:'想先逛 Brixen：寄放行李，看一下大教堂廣場的聖誕市集再走。'},
+ {t:'13:00',k:'train',n:'Brixen → Bolzano 區間車',ll:[46.7110,11.6528],q:'Bressanone station',p:'大約 30 分鐘。在 Brixen 車站可以買 Mobilcard。',info:[['Mobilcard','三日票 €32，南提洛大眾運輸無限搭（含 Renon 纜車）']],tips:['3 天卡用 12/29–12/31，12/28 和 1/1 買單程；或一張 7 天卡全包'],b:'想先逛 Brixen：寄放行李，看一下大教堂廣場的聖誕市集再走。'},
  {t:'14:00',k:'stay',n:'Ferrari Tower',ll:[46.4930,11.3623],q:'Ferrari Tower Bolzano Via del Macello 28',ok:1,p:'Via del Macello 28，離舊城大約 15 分鐘路程。房間有小廚房，大樓裡有餐廳。',info:[['住宿','12/28–1/1，4 晚'],['入住','14:00 起（要先告知抵達時間）'],['早餐','無']],tips:['先用 Booking.com 訊息告知抵達時間','確認取消期限']},
  {t:'17:00',k:'shop',n:'波札諾聖誕市集（Waltherplatz）',ll:[46.4985,11.3540],q:'Waltherplatz Bolzano',p:'義大利最老的聖誕市集，開到 1/6。',opts:[['推薦小吃',[['Bozner Zelten 果乾麵包','當地聖誕甜點'],['熱蘋果汁 / Glühwein','暖身'],['Speckknödel 培根丸子','攤位就有']]]]},
  {t:'19:00',k:'food',n:'Batzenhäusl 晚餐',ll:[46.5013,11.3544],q:'Batzenhäusl Bolzano',p:'波札諾很老的小酒館，南提洛家常菜。',opts:[['推薦餐點',[['Knödel 丸子拼盤','菠菜、起司、培根'],['Lagrein 紅酒','在地品種']]]],b:'客滿：Obstplatz 旁邊的 Hopfen & Co.'}
@@ -363,7 +363,7 @@ const TODO=[
  ['zug','12/25 買楚格峰的票','zugspitze.de，先看天氣'],
  ['hall','買 12/27 哈修塔特的車票、再查一次來回班次','06:11 去、13:33 回；ÖBB app'],
  ['rj','確認 RJ 83、RJ 81 有沒有停 Bolzano','決定怎麼往返 Brixen'],
- ['mobil','買 Mobilcard（3 天或 7 天）','Brixen 或 Bolzano 車站'],
+ ['mobil','買 Mobilcard 三日票（€32），12/29 早上啟用','Bolzano 車站售票機或 südtirolmobil app；先等 Ferrari Tower 回覆有沒有免費 Guest Pass'],
  ['seceda','12/29 Seceda：前一晚看天氣、查 350 號公車','一定要去，天氣不好就跟 12/30 對調'],
  ['cena','訂最後的晚餐','訂不到就改去 Brera 美術館'],
  ['duomo','訂米蘭大教堂屋頂','官網'],
@@ -380,7 +380,7 @@ const STAYS=[
  {n:'Ostello Bello Milano Centrale',d:'1/1–1/3 · 2 晚',q:'Ostello Bello Milano Centrale',info:[['房型','5 人混合房'],['費用','NT$3,443（已付，不可退）'],['位置','中央車站走路幾分鐘']]}
 ];
 const RATE=36.5;
-const MONEY=[['機票 東航來回',17912,'#18181B'],['火車（已訂 2 段）',1297+1165,'#5a5c61'],['住宿（已知 3 間）',3648+3443+2400,'#8C8F94'],['其他交通（ICE、巴士、楚格峰、Mobilcard、纜車，約 €330）',Math.round(330*RATE),'#C5C8CE'],['吃飯（每天一頓好餐，約 €55/天 × 10）',Math.round(550*RATE),'#D5DAE0'],['門票、雜支（約 €80）',Math.round(80*RATE),'#3a3b40']];
+const MONEY=[['機票 東航來回',17912,'#18181B'],['火車（已訂 2 段）',1297+1165,'#5a5c61'],['住宿（已知 3 間）',3648+3443+2400,'#8C8F94'],['Mobilcard 三日票（12/29–12/31，€32）',Math.round(32*RATE),'#A9ADB3'],['其他交通（ICE、巴士、楚格峰、各段纜車，約 €298）',Math.round(298*RATE),'#C5C8CE'],['吃飯（每天一頓好餐，約 €55/天 × 10）',Math.round(550*RATE),'#D5DAE0'],['門票、雜支（約 €80）',Math.round(80*RATE),'#3a3b40']];
 const PACK=[
  ['證件與錢',[['passport','護照','效期 6 個月以上'],['ticket','機票、住宿、火車票','ÖBB app、Booking.com 截圖存手機'],['eur','歐元現金','山屋、市集攤位有些只收現金'],['card','信用卡 2 張','一張放身上、一張放行李'],['insure','旅平險、海外急難電話','截圖'],['copy','護照影本','跟正本分開放']]],
  ['電子產品',[['phone','手機、充電線',''],['power','行動電源','只能放手提，冷天掉電快'],['plug','歐規轉接頭（C／F 型）','德、奧、義都用圓形兩孔'],['sim','歐洲 eSIM','出發前先裝好'],['earphone','耳機','']]],
@@ -475,7 +475,7 @@ function renderMoney(){const total=MONEY.reduce((a,b)=>a+b[1],0);
  $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 05 / BUDGET — NT$80,000 ]</p><h2 class="cur">預算</h2><p>已付的照實際金額，其他是暫估，匯率先用 1 € ≈ NT$${RATE} 算。Ferrari Tower 4 晚的房價還沒算進去。</p>
  <div class="card"><h3><span>合計（暫估）</span><span class="t">約 NT$${total.toLocaleString()}</span></h3><div class="bar">${MONEY.map(m=>`<i style="width:${(m[1]/total*100).toFixed(2)}%;background:${m[2]}"></i>`).join('')}</div><div class="legend">${MONEY.map(m=>`<span style="--c:${m[2]}">${esc(m[0].split('（')[0])}</span>`).join('')}</div><p class="sub" style="margin-top:12px">預算 NT$80,000，扣掉之後還剩約 <span class="t">NT$${(80000-total).toLocaleString()}</span> 給 Ferrari Tower 和購物。</p></div>
  <div class="card"><table class="money">${MONEY.map(m=>`<tr><td>${esc(m[0])}</td><td>NT$${m[1].toLocaleString()}</td></tr>`).join('')}<tr class="sum"><td>合計</td><td>NT$${total.toLocaleString()}</td></tr></table></div>
- <div class="card"><h3><span>當地要付的</span></h3><table class="money"><tr><td>Mobilcard 3 天 / 7 天</td><td>€30 / €50</td></tr><tr><td>楚格峰來回</td><td>以官網為準</td></tr><tr><td>Seiser Alm 纜車</td><td>現場買</td></tr><tr><td>米蘭機場快線</td><td>現場或 app 買</td></tr></table></div></div>`}
+ <div class="card"><h3><span>當地要付的</span></h3><table class="money"><tr><td>Mobilcard 三日票</td><td>€32</td></tr><tr><td>楚格峰來回</td><td>以官網為準</td></tr><tr><td>Seiser Alm 纜車</td><td>現場買</td></tr><tr><td>米蘭機場快線</td><td>現場或 app 買</td></tr></table></div></div>`}
 function renderTodo(){const done=store.get('eu-todo',{});
  $('#panel').innerHTML=`<div class="sec"><p class="eyebrow">[ 06 / CHECKLIST ]</p><h2 class="cur">出發前待辦</h2><p>勾選會存在這台裝置的瀏覽器裡。</p><div class="todo">${TODO.map(([k,t,s])=>`<label class="${done[k]?'done':''}"><input type="checkbox" data-todo="${k}" ${done[k]?'checked':''}><span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span></label>`).join('')}</div></div>`}
 let clr=0;
