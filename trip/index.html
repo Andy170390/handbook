@@ -336,10 +336,10 @@ function showSeg(i){selSeg=i;sel=null;$('#sheet').classList.remove('open');rende
 const STAY=[
  ['Agoda 公寓（Garmisch）','12/25–12/26 · 1 晚','約 NT$12,000（5 人合計，暫估）','已訂','Garmisch-Partenkirchen Bahnhof'],
  ['YoHo International Youth Hostel','12/26–12/28 · 2 晚','NT$3,648 · 6 人房','已付','YoHo International Youth Hostel Salzburg'],
- ['Ferrari Tower（Bolzano）','12/28–1/1 · 4 晚','入住 14:00 起，要先告知抵達時間；無早餐','已訂','Ferrari Tower Bolzano Via del Macello 28'],
+ ['Ferrari Tower（Bolzano）','12/28–1/1 · 4 晚','NT$13,585 · 入住 14:00 起，要先告知抵達時間；無早餐','已訂','Ferrari Tower Bolzano Via del Macello 28'],
  ['Ostello Bello Milano Centrale','1/1–1/3 · 2 晚','NT$3,443 · 5 人混合房 · 不可退','已付','Ostello Bello Milano Centrale']
 ];
-const MONEY=[['機票（東航來回）',17912],['火車 12/28 薩爾斯堡 → Brixen',1297],['火車 1/1 Brixen → 米蘭',1165],['住宿 YoHo 薩爾斯堡',3648],['住宿 Ostello Bello 米蘭',3443],['住宿 Garmisch（5 人分攤，暫估）',2400],['Mobilcard 三日票（€32，暫估）',1168]];
+const MONEY=[['機票（東航來回）',17912],['火車 12/28 薩爾斯堡 → Brixen',1297],['火車 1/1 Brixen → 米蘭',1165],['住宿 YoHo 薩爾斯堡',3648],['住宿 Ostello Bello 米蘭',3443],['住宿 Garmisch（5 人分攤，暫估）',2400],['住宿 Ferrari Tower（4 晚）',13585],['Mobilcard 三日票（€32，暫估）',1168]];
 const TODO=[
  ['ferrari','告知 Ferrari Tower 抵達時間、確認取消期限','Booking.com 訊息'],
  ['zug','12/25 買楚格峰的票','zugspitze.de，先看天氣'],
@@ -415,10 +415,10 @@ function renderStay(){
 }
 function renderMoney(){
  const pct=Math.round(total/80000*100);
- $('#panel').innerHTML=`<div class="sec"><div class="eyebrow num">[ 04 / BUDGET ]</div><h2 class="cur">預算</h2><p>目前只算已經付或確定的部分。Ferrari Tower、楚格峰、各段纜車、餐費還沒算進去。</p>
+ $('#panel').innerHTML=`<div class="sec"><div class="eyebrow num">[ 04 / BUDGET ]</div><h2 class="cur">預算</h2><p>目前只算已經付或確定的部分。楚格峰、各段纜車、餐費還沒算進去。</p>
  <div class="card"><h3><span>已知花費</span><span class="num">NT$${total.toLocaleString()}</span></h3><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:0;font-size:14px;color:var(--mute)">占預算 ${pct}%，還有 <span class="num">NT$${(80000-total).toLocaleString()}</span></p></div>
  <div class="card"><table class="money">${MONEY.map(m=>`<tr><td>${esc(m[0])}</td><td class="num">NT$${m[1].toLocaleString()}</td></tr>`).join('')}</table></div>
- <div class="card"><h3><span>還要付的（當地幣別）</span></h3><table class="money"><tr><td>Ferrari Tower 4 晚</td><td>見 Booking.com</td></tr><tr><td>楚格峰來回</td><td>以官網為準</td></tr><tr><td>Mobilcard 三日票</td><td class="num">€32</td></tr><tr><td>Seiser Alm 纜車</td><td>現場買</td></tr><tr><td>每天一頓好餐</td><td>—</td></tr></table></div></div>`;
+ <div class="card"><h3><span>還要付的（當地幣別）</span></h3><table class="money"><tr><td>Ferrari Tower 城市稅</td><td class="num">€9.60</td></tr><tr><td>楚格峰來回</td><td>以官網為準</td></tr><tr><td>Mobilcard 三日票</td><td class="num">€32</td></tr><tr><td>Seiser Alm 纜車</td><td>現場買</td></tr><tr><td>每天一頓好餐</td><td>—</td></tr></table></div></div>`;
 }
 function renderTodo(){
  const done=store.get('trip-todo',{});
